@@ -1,0 +1,14 @@
+import fs from 'fs';import * as topo from 'topojson-client';import {geoPath} from 'd3-geo';import sp from './node_modules/d3-composite-projections/src/conicConformalSpain.js';
+const t=JSON.parse(fs.readFileSync('node_modules/es-atlas/es/autonomous_regions.json')),o=t.objects.autonomous_regions;
+const pr=sp().fitSize([1300,1000],topo.feature(t,o)),p=geoPath(pr);
+const G=o.geometries,can=G.filter(g=>String(g.id)==='05'),pen=G.filter(g=>!['05','18','19'].includes(String(g.id)));
+const P={...o,geometries:pen},C={...o,geometries:can};
+const bb=p.bounds(topo.feature(t,P)),cb=p.bounds(topo.feature(t,C));const W=bb[1][0]-bb[0][0],mh=bb[1][1]-bb[0][1],H=mh+6;
+const k=.6,cw=(cb[1][0]-cb[0][0])*k,ch=(cb[1][1]-cb[0][1])*k,cx=W-cw-22,cy=H-ch-14;
+const r=s=>s.replace(/-?\d+\.\d+/g,x=>(+x).toFixed(1));
+const tf=(s,f)=>r(s.replace(/(-?[\d.]+),(-?[\d.]+)/g,(_,x,y)=>f([+x,+y]).map(v=>v.toFixed(3)).join(',')));
+const fp=([x,y])=>[x-bb[0][0]+2,y-bb[0][1]+2],fc=([x,y])=>[(x-cb[0][0])*k+cx,(y-cb[0][1])*k+cy];
+const d=JSON.parse(fs.readFileSync('/home/claude/site/src/data/learn2pf-events.json'));
+const out={w:Math.ceil(W+4),h:Math.ceil(H+4),land:tf(p(topo.merge(t,pen)),fp),can:tf(p(topo.merge(t,can)),fc),borders:tf(p(topo.mesh(t,P,(a,b)=>a!==b)),fp),box:[cx-14,cy-14,cw+28,ch+26].map(x=>+x.toFixed(1)),pts:{}};
+for(const z of d.zones) out.pts[z.id]=(z.id==='tenerife'?fc:fp)(pr(z.lonlat)).map(x=>+x.toFixed(1));
+fs.writeFileSync('/home/claude/site/src/data/map.json',JSON.stringify(out));console.log(out.w,out.h,out.box,out.pts.tenerife,out.pts.barcelona,JSON.stringify(out).length);

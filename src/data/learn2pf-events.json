@@ -1,0 +1,1685 @@
+{
+ "archive": {
+  "from": "2024-09",
+  "to": "2026-09",
+  "source": "https://antoniruiz.com/blog/"
+ },
+ "zones": [
+  {
+   "id": "barcelona",
+   "name": {
+    "es": "Barcelona",
+    "en": "Barcelona",
+    "ja": "バルセロナ"
+   },
+   "region": {
+    "es": "Barcelona y alrededores",
+    "en": "Barcelona and surroundings",
+    "ja": "バルセロナと周辺"
+   },
+   "lonlat": [
+    2.17,
+    41.39
+   ],
+   "events": [
+    {
+     "id": "ev24",
+     "year": 2026,
+     "month": 6,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Monlau Automoción",
+      "en": "Monlau Automotive",
+      "ja": "Monlau Automoción"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/monlau-automocion-cuando-la-formacion-profesional-se-conecta-de-verdad-con-el-futuro-del-sector/",
+     "partners": [
+      "Monlau"
+     ]
+    },
+    {
+     "id": "ev25",
+     "year": 2026,
+     "month": 6,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "GES Cabrera de Mar · Ruta 26",
+      "en": "GES Cabrera de Mar · Ruta 26",
+      "ja": "GES Cabrera de Mar · Ruta 26"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/impulsando-la-innovacion-sostenible-mi-visita-como-embajador-a-la-ruta-26-en-ges-cabrera-de-mar/",
+     "partners": []
+    },
+    {
+     "id": "ev26",
+     "year": 2026,
+     "month": 6,
+     "day": null,
+     "type": "feria",
+     "venue": {
+      "es": "TrobaFira Gibaix 2026",
+      "en": "TrobaFira Gibaix 2026",
+      "ja": "TrobaFira Gibaix 2026"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/trobafira-gibaix-2026-talento-industria-y-futuro-en-un-mismo-espacio/",
+     "partners": []
+    },
+    {
+     "id": "ev22",
+     "year": 2026,
+     "month": 5,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Monlau, con Schneider Electric",
+      "en": "Monlau, with Schneider Electric",
+      "ja": "Monlau（Schneider Electric と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/cuando-la-formacion-profesional-conecta-con-la-innovacion-real-monlau-y-schneider-electric-impulsando-el-talento-del-futuro/",
+     "partners": [
+      "Schneider",
+      "Monlau"
+     ]
+    },
+    {
+     "id": "ev23",
+     "year": 2026,
+     "month": 5,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Institut de Gastronomia de Barcelona",
+      "en": "Institut de Gastronomia de Barcelona",
+      "ja": "Institut de Gastronomia de Barcelona"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/institut-de-gastronomia-de-barcelona/",
+     "partners": []
+    },
+    {
+     "id": "ev20",
+     "year": 2026,
+     "month": 3,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Institut de Nàutica, con Fermax",
+      "en": "Institut de Nàutica, with Fermax",
+      "ja": "Institut de Nàutica（Fermax と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/acompanando-a-los-centros-que-construyen-futuro-una-jornada-con-fermax-en-el-institut-de-nautica-de-barcelona-durante-la-semana-azul-2026/",
+     "partners": [
+      "Fermax"
+     ]
+    },
+    {
+     "id": "ev21",
+     "year": 2026,
+     "month": 3,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Monlau Sagrera",
+      "en": "Monlau Sagrera",
+      "ja": "Monlau Sagrera"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/el-aula-inmersiva-de-monlau-sagrera-tecnologia-al-servicio-del-aprendizaje/",
+     "partners": [
+      "Monlau"
+     ]
+    },
+    {
+     "id": "ev17",
+     "year": 2026,
+     "month": 2,
+     "day": null,
+     "type": "feria",
+     "venue": {
+      "es": "EdTech Congress Barcelona",
+      "en": "EdTech Congress Barcelona",
+      "ja": "EdTech Congress Barcelona"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/green-datafp-idi-en-el-edtech-congress-barcelona-cuando-la-fp-conecta-digitalizacion-sostenibilidad-e-ia-con-impacto-real/",
+     "partners": []
+    },
+    {
+     "id": "ev18",
+     "year": 2026,
+     "month": 2,
+     "day": null,
+     "type": "feria",
+     "venue": {
+      "es": "Fira FP Baix Llobregat",
+      "en": "Fira FP Baix Llobregat",
+      "ja": "Fira FP Baix Llobregat"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/visita-a-la-fira-fp-baix-llobregat-orientacion-talento-y-conexion-con-el-tejido-empresarial/",
+     "partners": []
+    },
+    {
+     "id": "ev19",
+     "year": 2026,
+     "month": 2,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "ISMAB · Ruta Finder",
+      "en": "ISMAB · Ruta Finder",
+      "ja": "ISMAB · Ruta Finder"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/ruta-finder-26-visitamos-el-centro-ismab-para-poner-en-valor-la-fp-que-conecta-talento-competencias-y-empresa/",
+     "partners": [
+      "Finder"
+     ]
+    },
+    {
+     "id": "ev12",
+     "year": 2025,
+     "month": 11,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Institut Tecnològic de Barcelona (ITB)",
+      "en": "Institut Tecnològic de Barcelona (ITB)",
+      "ja": "Institut Tecnològic de Barcelona (ITB)"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/valores-autoestima-y-prestigio-de-la-fp-una-jornada-inspiradora-en-el-institut-tecnologic-de-barcelona-itb/",
+     "partners": []
+    },
+    {
+     "id": "ev13",
+     "year": 2025,
+     "month": 11,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Institut de Nàutica de Barcelona",
+      "en": "Institut de Nàutica de Barcelona",
+      "ja": "Institut de Nàutica de Barcelona"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/descubriendo-el-instituto-de-nautica-de-barcelona-formacion-de-referencia-en-el-corazon-del-puerto/",
+     "partners": []
+    },
+    {
+     "id": "ev14",
+     "year": 2025,
+     "month": 11,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Institut Escola del Treball · alumnos de PFI",
+      "en": "Institut Escola del Treball · PFI students",
+      "ja": "Institut Escola del Treball · PFI の生徒"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/una-jornada-inspiradora-con-los-alumnos-de-pfi-del-institut-escola-del-treball-de-barcelona/",
+     "partners": [
+      "Escola del Treball"
+     ]
+    },
+    {
+     "id": "ev15",
+     "year": 2025,
+     "month": 11,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "ISB Barcelona",
+      "en": "ISB Barcelona",
+      "ja": "ISB Barcelona"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/una-jornada-inspiradora-en-el-isb-de-barcelona-motivacion-formacion-y-futuro-profesional/",
+     "partners": []
+    },
+    {
+     "id": "ev16",
+     "year": 2025,
+     "month": 11,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Instituto Vall d’Hebron",
+      "en": "Instituto Vall d’Hebron",
+      "ja": "Instituto Vall d’Hebron"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/instituto-vall-dhebron-historia-talento-y-futuro-para-la-formacion-profesional-en-espana/",
+     "partners": []
+    },
+    {
+     "id": "ev11",
+     "year": 2025,
+     "month": 9,
+     "day": null,
+     "type": "visita",
+     "venue": {
+      "es": "FERMAX Barcelona",
+      "en": "FERMAX Barcelona",
+      "ja": "FERMAX Barcelona"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/una-visita-a-la-excelencia-fermax-barcelona-y-la-formacion-profesional-internacional/",
+     "partners": [
+      "Fermax"
+     ]
+    },
+    {
+     "id": "ev09",
+     "year": 2025,
+     "month": 6,
+     "day": null,
+     "type": "feria",
+     "venue": {
+      "es": "Jornada Erasmus+ con docentes griegos",
+      "en": "Erasmus+ day with Greek teachers",
+      "ja": "ギリシャの教員とのエラスムス・プラス交流会"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/espana-como-referente-en-fp-dual-jornada-erasmus-con-docentes-griegos-en-barcelona/",
+     "partners": []
+    },
+    {
+     "id": "ev10",
+     "year": 2025,
+     "month": 6,
+     "day": null,
+     "type": "visita",
+     "venue": {
+      "es": "GIBAIX",
+      "en": "GIBAIX",
+      "ja": "GIBAIX"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/visita-al-gibaix-energia-talento-y-compromiso-profesional/",
+     "partners": []
+    },
+    {
+     "id": "ev07",
+     "year": 2025,
+     "month": 4,
+     "day": null,
+     "type": "presentacion",
+     "venue": {
+      "es": "ISMAB",
+      "en": "ISMAB",
+      "ja": "ISMAB"
+     },
+     "text": {
+      "es": "Presentación del libro ante el alumnado del centro.",
+      "en": "Book presentation to the school’s students.",
+      "ja": "学校の生徒への出版発表。"
+     },
+     "url": "https://antoniruiz.com/%f0%9f%93%96inspirando-futuros-en-ismab-barcelona-presentacion-de-construyendo-caminos-duales/",
+     "partners": []
+    },
+    {
+     "id": "ev08",
+     "year": 2025,
+     "month": 4,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Institut Escola del Treball, con Fermax",
+      "en": "Institut Escola del Treball, with Fermax",
+      "ja": "Institut Escola del Treball（Fermax と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/fermax-inspira-a-la-nueva-generacion-de-tecnicos-en-la-escola-del-treball-de-barcelona/",
+     "partners": [
+      "Fermax",
+      "Escola del Treball"
+     ]
+    },
+    {
+     "id": "ev06",
+     "year": 2025,
+     "month": 3,
+     "day": null,
+     "type": "entrega",
+     "venue": {
+      "es": "Monlau Group",
+      "en": "Monlau Group",
+      "ja": "Monlau Group"
+     },
+     "text": {
+      "es": "El libro llega a Monlau, donde yo estudié Marketing y Publicidad.",
+      "en": "The book arrives at Monlau, where I studied Marketing and Advertising.",
+      "ja": "私がマーケティングと広告を学んだ Monlau に、本が届きました。"
+     },
+     "url": "https://antoniruiz.com/construyendo-caminos-duales-llega-a-monlau-group-formacion-en-eso-fp-bxt-masters-y-pasion-por-el-motor-desde-1982-%f0%9f%8f%81%f0%9f%93%9a/",
+     "partners": [
+      "Monlau"
+     ]
+    },
+    {
+     "id": "ev03",
+     "year": 2025,
+     "month": 2,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "ISMAB",
+      "en": "ISMAB",
+      "ja": "ISMAB"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/la-fp-como-motor-de-oportunidades-ismab-barcelona-y-su-impacto-en-los-jovenes/",
+     "partners": []
+    },
+    {
+     "id": "ev04",
+     "year": 2025,
+     "month": 2,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "ISB Barcelona",
+      "en": "ISB Barcelona",
+      "ja": "ISB Barcelona"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/%f0%9f%93%9a%e2%9c%a8-la-magia-de-compartir-fp-una-jornada-inolvidable-en-isb-barcelona/",
+     "partners": []
+    },
+    {
+     "id": "ev05",
+     "year": 2025,
+     "month": 2,
+     "day": null,
+     "type": "feria",
+     "venue": {
+      "es": "Feria de la FP del Baix Llobregat",
+      "en": "Baix Llobregat Vocational Training Fair",
+      "ja": "バイシュ・リュブラガット職業教育フェア"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/%e2%9c%a8-feria-de-la-formacion-profesional-del-baix-llobregat-%e2%9c%a8/",
+     "partners": []
+    },
+    {
+     "id": "ev02",
+     "year": 2024,
+     "month": 11,
+     "day": 18,
+     "type": "presentacion",
+     "venue": {
+      "es": "Institut Escola del Treball",
+      "en": "Institut Escola del Treball",
+      "ja": "Institut Escola del Treball"
+     },
+     "text": {
+      "es": "La presentación oficial, en la sala donde Einstein dio una conferencia en 1924. Auditorio lleno y Albert Bosch como presentador.",
+      "en": "The official launch, in the hall where Einstein gave a lecture in 1924. A full auditorium, with Albert Bosch as host.",
+      "ja": "1924年にアインシュタインが講演したホールで行われた公式発表会。満員の会場で、司会は Albert Bosch。"
+     },
+     "url": "https://antoniruiz.com/%e2%9c%a8-presentacion-de-mi-libro-en-un-lugar-historico-%e2%9c%a8/",
+     "partners": [
+      "Escola del Treball"
+     ]
+    },
+    {
+     "id": "ev01",
+     "year": 2024,
+     "month": 11,
+     "day": null,
+     "type": "aula",
+     "venue": {
+      "es": "Institut Rambla Prim",
+      "en": "Institut Rambla Prim",
+      "ja": "Institut Rambla Prim"
+     },
+     "text": {
+      "es": "El libro entra en el aula para hablar de FP con la nueva generación.",
+      "en": "The book enters the classroom to talk about vocational training with the new generation.",
+      "ja": "本が教室に入り、新しい世代と職業教育について語り合いました。"
+     },
+     "url": "https://antoniruiz.com/construyendo-caminos-duales-inspirando-a-la-nueva-generacion-en-el-institut-rambla-prim/",
+     "partners": []
+    }
+   ]
+  },
+  {
+   "id": "girona",
+   "name": {
+    "es": "Girona",
+    "en": "Girona",
+    "ja": "Girona"
+   },
+   "region": {
+    "es": "Girona y Figueres",
+    "en": "Girona and Figueres",
+    "ja": "ジローナとフィゲラス"
+   },
+   "lonlat": [
+    2.82,
+    41.98
+   ],
+   "events": [
+    {
+     "id": "ev30",
+     "year": 2026,
+     "month": 4,
+     "day": null,
+     "type": "feria",
+     "venue": {
+      "es": "ExpoJove Girona 2026",
+      "en": "ExpoJove Girona 2026",
+      "ja": "ExpoJove Girona 2026"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/abriendo-puertas-al-futuro-del-sector-experiencia-en-expojove-girona-2026/",
+     "partners": []
+    },
+    {
+     "id": "ev29",
+     "year": 2026,
+     "month": 3,
+     "day": null,
+     "type": "visita",
+     "venue": {
+      "es": "Gremio de Instaladores de Girona · Ruta Finder",
+      "en": "Girona Installers’ Guild · Finder Route",
+      "ja": "ジローナ設備業者組合 · Finder ルート"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/ruta-finder-26%e2%80%b2-visitamos-el-gremio-de-instaladores-de-girona-para-poner-en-valor-la-formacion-que-conecta-talento-competencias-y-empresa/",
+     "partners": [
+      "Finder"
+     ]
+    },
+    {
+     "id": "ev28",
+     "year": 2025,
+     "month": 7,
+     "day": null,
+     "type": "visita",
+     "venue": {
+      "es": "Gremi d’Instal·ladors de Girona",
+      "en": "Gremi d’Instal·ladors de Girona",
+      "ja": "Gremi d’Instal·ladors de Girona"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/el-gremi-dinstal%c2%b7ladors-de-girona-70-anos-de-compromiso-con-la-formacion-y-el-futuro-de-la-fp/",
+     "partners": []
+    },
+    {
+     "id": "ev27",
+     "year": 2025,
+     "month": 3,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "IES Narcís Monturiol (Figueres), con BAXI",
+      "en": "IES Narcís Monturiol (Figueres), with BAXI",
+      "ja": "IES Narcís Monturiol（フィゲラス、BAXI と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/con-baxi-en-el-ies-narcis-monturiol-de-figueres/",
+     "partners": [
+      "BAXI"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lleida",
+   "name": {
+    "es": "Lleida",
+    "en": "Lleida",
+    "ja": "Lleida"
+   },
+   "region": {
+    "es": "Lleida",
+    "en": "Lleida",
+    "ja": "Lleida"
+   },
+   "lonlat": [
+    0.63,
+    41.62
+   ],
+   "events": [
+    {
+     "id": "ev33",
+     "year": 2026,
+     "month": 3,
+     "day": null,
+     "type": "visita",
+     "venue": {
+      "es": "Gremi de Lleida · Ruta Finder",
+      "en": "Lleida Guild · Finder Route",
+      "ja": "リェイダ組合 · Finder ルート"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/ruta-finder-26-visitamos-el-gremi-de-lleida-para-poner-en-valor-la-formacion-que-conecta-talento-competencias-y-empresa/",
+     "partners": [
+      "Finder"
+     ]
+    },
+    {
+     "id": "ev34",
+     "year": 2026,
+     "month": 3,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "13ª Semana de la Emprendeduría",
+      "en": "13th Entrepreneurship Week",
+      "ja": "第13回起業家ウィーク"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/talento-joven-con-futuro-una-experiencia-inspiradora-en-la-13a-semana-de-la-emprenedoria-en-lleida/",
+     "partners": []
+    },
+    {
+     "id": "ev32",
+     "year": 2025,
+     "month": 6,
+     "day": null,
+     "type": "visita",
+     "venue": {
+      "es": "Gremi d’Instal·ladors de Lleida",
+      "en": "Gremi d’Instal·ladors de Lleida",
+      "ja": "Gremi d’Instal·ladors de Lleida"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/visita-inspiradora-al-gremi-dinstal%c2%b7ladors-de-lleida/",
+     "partners": []
+    },
+    {
+     "id": "ev31",
+     "year": 2025,
+     "month": 5,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Escola del Treball de Lleida",
+      "en": "Escola del Treball de Lleida",
+      "ja": "Escola del Treball de Lleida"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/visita-a-la-escola-del-treball-de-lleida-formacion-profesional-con-proposito-y-compromiso-social/",
+     "partners": [
+      "Escola del Treball"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tarragona",
+   "name": {
+    "es": "Tarragona",
+    "en": "Tarragona",
+    "ja": "Tarragona"
+   },
+   "region": {
+    "es": "Tarragona y Reus",
+    "en": "Tarragona and Reus",
+    "ja": "タラゴナとレウス"
+   },
+   "lonlat": [
+    1.25,
+    41.12
+   ],
+   "events": [
+    {
+     "id": "ev38",
+     "year": 2026,
+     "month": 3,
+     "day": null,
+     "type": "visita",
+     "venue": {
+      "es": "Gremio de Empresas Instaladoras de Tarragona",
+      "en": "Tarragona Installation Companies’ Guild",
+      "ja": "タラゴナ設備企業組合"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/ruta-finder-26%e2%80%b2-visitamos-el-gremio-de-empresas-instaladoras-de-tarragona-para-poner-en-valor-la-formacion-que-conecta-talento-competencias-y-empresa/",
+     "partners": []
+    },
+    {
+     "id": "ev35",
+     "year": 2025,
+     "month": 10,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "INS Domènech i Muntaner (Reus), con Finder",
+      "en": "INS Domènech i Muntaner (Reus), with Finder",
+      "ja": "INS Domènech i Muntaner（レウス、Finder と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/inspirando-el-futuro-en-el-ins-domenech-i-muntaner-de-reus-junto-a-finder/",
+     "partners": [
+      "Finder"
+     ]
+    },
+    {
+     "id": "ev36",
+     "year": 2025,
+     "month": 10,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Reus, con Avannubo",
+      "en": "Reus, with Avannubo",
+      "ja": "レウス（Avannubo と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/%f0%9f%8e%93-inspirando-a-los-futuros-profesionales-de-la-fp-en-reus-junto-a-avannubo/",
+     "partners": [
+      "Avannubo"
+     ]
+    },
+    {
+     "id": "ev37",
+     "year": 2025,
+     "month": 10,
+     "day": null,
+     "type": "feria",
+     "venue": {
+      "es": "I Setmana de l’Ocupació als Barris de Ponent",
+      "en": "I Setmana de l’Ocupació als Barris de Ponent",
+      "ja": "I Setmana de l’Ocupació als Barris de Ponent"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/tarragona-vibra-con-la-i-setmana-de-locupacio-als-barris-de-ponent-una-experiencia-para-impulsar-talento-y-oportunidades/",
+     "partners": []
+    }
+   ]
+  },
+  {
+   "id": "terres-de-l-ebre",
+   "name": {
+    "es": "Terres de l’Ebre",
+    "en": "Terres de l’Ebre",
+    "ja": "Terres de l’Ebre"
+   },
+   "region": {
+    "es": "Tortosa",
+    "en": "Tortosa",
+    "ja": "Tortosa"
+   },
+   "lonlat": [
+    0.52,
+    40.81
+   ],
+   "events": [
+    {
+     "id": "ev40",
+     "year": 2026,
+     "month": 5,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "IES de l’Ebre, con Avannubo",
+      "en": "IES de l’Ebre, with Avannubo",
+      "ja": "IES de l’Ebre（Avannubo と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/ies-ebre-avannubo-encuentro-empresas-instaladoras/",
+     "partners": [
+      "Avannubo"
+     ]
+    },
+    {
+     "id": "ev39",
+     "year": 2026,
+     "month": 4,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Terres de l’Ebre",
+      "en": "Terres de l’Ebre",
+      "ja": "Terres de l’Ebre"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/fp-territorio-y-profesion-una-mirada-desde-les-terres-de-lebre/",
+     "partners": []
+    }
+   ]
+  },
+  {
+   "id": "madrid",
+   "name": {
+    "es": "Madrid",
+    "en": "Madrid",
+    "ja": "Madrid"
+   },
+   "region": {
+    "es": "Madrid y Alcalá de Henares",
+    "en": "Madrid and Alcalá de Henares",
+    "ja": "マドリードとアルカラ・デ・エナーレス"
+   },
+   "lonlat": [
+    -3.7,
+    40.42
+   ],
+   "events": [
+    {
+     "id": "ev51",
+     "year": 2026,
+     "month": 9,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Centro de Formación José Ramón Otero · Ruta Finder",
+      "en": "José Ramón Otero Training Centre · Finder Route",
+      "ja": "José Ramón Otero 研修センター · Finder ルート"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/tecnologia-que-inspira-futuro-mi-visita-al-centro-de-formacion-jose-ramon-otero-dentro-de-la-ruta-finder-26%e2%80%b2/",
+     "partners": [
+      "Finder"
+     ]
+    },
+    {
+     "id": "ev50",
+     "year": 2026,
+     "month": 6,
+     "day": null,
+     "type": "visita",
+     "venue": {
+      "es": "Centro de Formación de BAXI",
+      "en": "BAXI Training Centre",
+      "ja": "BAXI 研修センター"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/%f0%9f%94%b5-visitando-el-centro-de-formacion-de-baxi-en-madrid-innovacion-conocimiento-y-compromiso-con-el-futuro-del-sector-de-la-climatizacion/",
+     "partners": [
+      "BAXI"
+     ]
+    },
+    {
+     "id": "ev49",
+     "year": 2026,
+     "month": 5,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "CIFP Profesor Raúl Vázquez",
+      "en": "CIFP Profesor Raúl Vázquez",
+      "ja": "CIFP Profesor Raúl Vázquez"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/cifp-profesor-raul-vazquez-madrid/",
+     "partners": []
+    },
+    {
+     "id": "ev48",
+     "year": 2026,
+     "month": 4,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Alcalá de Henares",
+      "en": "Alcalá de Henares",
+      "ja": "アルカラ・デ・エナーレス"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/un-presente-brillante-para-la-fp-en-electricidad-y-climatizacion-hoy-en-alcala-de-henares/",
+     "partners": []
+    },
+    {
+     "id": "ev47",
+     "year": 2026,
+     "month": 3,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "La Salle Sagrado Corazón, con Finder",
+      "en": "La Salle Sagrado Corazón, with Finder",
+      "ja": "La Salle Sagrado Corazón（Finder と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/la-salle-sagrado-corazon-madrid-fp-finder/",
+     "partners": [
+      "Finder",
+      "La Salle"
+     ]
+    },
+    {
+     "id": "ev46",
+     "year": 2026,
+     "month": 1,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Salesianos Atocha",
+      "en": "Salesianos Atocha",
+      "ja": "Salesianos Atocha"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/cuando-la-fp-se-vive-desde-dentro-una-manana-inolvidable-en-salesianos-atocha/",
+     "partners": [
+      "Salesianos Atocha"
+     ]
+    },
+    {
+     "id": "ev45",
+     "year": 2025,
+     "month": 12,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Escuela Politécnica Giner",
+      "en": "Escuela Politécnica Giner",
+      "ja": "Escuela Politécnica Giner"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/%e2%9c%a8-cuando-la-formacion-profesional-se-llena-de-valores-mi-visita-navidena-a-la-escuela-politecnica-giner-de-madrid/",
+     "partners": []
+    },
+    {
+     "id": "ev44",
+     "year": 2025,
+     "month": 11,
+     "day": null,
+     "type": "feria",
+     "venue": {
+      "es": "Matelec 2025 · Concurso de Jóvenes Instaladores",
+      "en": "Matelec 2025 · Young Installers Competition",
+      "ja": "Matelec 2025 · 若手設備技術者コンテスト"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/matelec-2025-mi-experiencia-en-el-concurso-de-jovenes-instaladores-talento-industria-y-futuro-de-la-fp-en-espana/",
+     "partners": []
+    },
+    {
+     "id": "ev42",
+     "year": 2025,
+     "month": 10,
+     "day": null,
+     "type": "feria",
+     "venue": {
+      "es": "Tech Show Madrid 2025, con Schneider Electric",
+      "en": "Tech Show Madrid 2025, with Schneider Electric",
+      "ja": "Tech Show Madrid 2025（Schneider Electric と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/descubriendo-el-futuro-de-la-formacion-profesional-en-el-tech-show-madrid-2025-junto-a-schneider-electric/",
+     "partners": [
+      "Schneider"
+     ]
+    },
+    {
+     "id": "ev43",
+     "year": 2025,
+     "month": 10,
+     "day": null,
+     "type": "feria",
+     "venue": {
+      "es": "Electricity 4.0, con Schneider Electric",
+      "en": "Electricity 4.0, with Schneider Electric",
+      "ja": "Electricity 4.0（Schneider Electric と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/formacion-sostenibilidad-y-digitalizacion-presente-en-el-evento-electricity-4-0-de-schneider-electric-y-asprimia-en-madrid/",
+     "partners": [
+      "Schneider"
+     ]
+    },
+    {
+     "id": "ev41",
+     "year": 2025,
+     "month": 1,
+     "day": null,
+     "type": "presentacion",
+     "venue": {
+      "es": "Oficinas de C de Comunicación",
+      "en": "C de Comunicación offices",
+      "ja": "C de Comunicación オフィス"
+     },
+     "text": {
+      "es": "Presentación ante asociaciones, empresas y entidades del sector instalador.",
+      "en": "Presentation to associations, companies and organisations from the installation sector.",
+      "ja": "設備業界の協会、企業、団体への発表。"
+     },
+     "url": "https://antoniruiz.com/antoni-ruiz-presenta-el-libro-construyendo-caminos-duales-en-las-oficinas-de-c-de-comunicacion/",
+     "partners": []
+    }
+   ]
+  },
+  {
+   "id": "zalla",
+   "name": {
+    "es": "Zalla",
+    "en": "Zalla",
+    "ja": "Zalla"
+   },
+   "region": {
+    "es": "Bizkaia",
+    "en": "Bizkaia",
+    "ja": "Bizkaia"
+   },
+   "lonlat": [
+    -3.13,
+    43.21
+   ],
+   "events": [
+    {
+     "id": "ev52",
+     "year": 2026,
+     "month": 9,
+     "day": null,
+     "type": "aula",
+     "venue": {
+      "es": "Maristak Zalla, con Fermax",
+      "en": "Maristak Zalla, with Fermax",
+      "ja": "Maristak Zalla（Fermax と共同）"
+     },
+     "text": {
+      "es": "Antoni también presentó el libro al alumnado de FP.",
+      "en": "Antoni also presented the book to vocational-training students.",
+      "ja": "アントニは職業教育の生徒にも本を紹介しました。"
+     },
+     "url": "https://antoniruiz.com/fermax-y-la-fp-en-maristak-zalla-tecnologia-talento-joven-y-futuro-conectado/",
+     "partners": [
+      "Fermax"
+     ]
+    },
+    {
+     "id": "ev55",
+     "year": 2026,
+     "month": 6,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Maristak Zalla, con Fundación Fenie Energía",
+      "en": "Maristak Zalla, with Fundación Fenie Energía",
+      "ja": "Maristak Zalla（Fenie Energía 財団と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/el-futuro-del-sector-energetico-en-manos-de-los-jovenes-conferencia-en-maristak-zalla-junto-a-fundacion-fenie-energia/",
+     "partners": [
+      "Fenie"
+     ]
+    },
+    {
+     "id": "ev56",
+     "year": 2026,
+     "month": 6,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Maristak Zalla, con Schneider Electric",
+      "en": "Maristak Zalla, with Schneider Electric",
+      "ja": "Maristak Zalla（Schneider Electric と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/impulsando-talento-en-maristak-zalla-con-el-apoyo-de-schneider-electric/",
+     "partners": [
+      "Schneider"
+     ]
+    },
+    {
+     "id": "ev57",
+     "year": 2026,
+     "month": 6,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Maristas Zalla-Bilbao, con Finder",
+      "en": "Maristas Zalla-Bilbao, with Finder",
+      "ja": "Maristas Zalla-Bilbao（Finder と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/impulso-con-finder-del-talento-tecnico-domotica-energia-y-futuro-profesional-para-los-alumnos-de-fp-de-maristas-zalla-bilbao/",
+     "partners": [
+      "Finder"
+     ]
+    },
+    {
+     "id": "ev54",
+     "year": 2026,
+     "month": 5,
+     "day": null,
+     "type": "visita",
+     "venue": {
+      "es": "Bilbao · sector de instalaciones",
+      "en": "Bilbao · installation sector",
+      "ja": "ビルバオ · 設備業界"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/visita-afonvi-sector-instalaciones-bilbao/",
+     "partners": []
+    },
+    {
+     "id": "ev53",
+     "year": 2025,
+     "month": 11,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Maristak Durango",
+      "en": "Maristak Durango",
+      "ja": "Maristak Durango"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/maristak-durango-un-referente-en-formacion-profesional-en-espana/",
+     "partners": []
+    }
+   ]
+  },
+  {
+   "id": "gipuzkoa",
+   "name": {
+    "es": "Gipuzkoa",
+    "en": "Gipuzkoa",
+    "ja": "Gipuzkoa"
+   },
+   "region": {
+    "es": "Donostia y Hernani",
+    "en": "Donostia and Hernani",
+    "ja": "ドノスティアとエルナニ"
+   },
+   "lonlat": [
+    -2,
+    43.28
+   ],
+   "events": [
+    {
+     "id": "ev59",
+     "year": 2026,
+     "month": 5,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Hernani CIFP Innovación Social",
+      "en": "Hernani CIFP Innovación Social",
+      "ja": "Hernani CIFP Innovación Social"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/hernani-cifp-innovacion-social-euskadi/",
+     "partners": []
+    },
+    {
+     "id": "ev58",
+     "year": 2025,
+     "month": 11,
+     "day": null,
+     "type": "visita",
+     "venue": {
+      "es": "Instagi, San Sebastián",
+      "en": "Instagi, San Sebastián",
+      "ja": "Instagi（サン・セバスティアン）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/visita-a-instagi-san-sebastian-hacer-que-todo-funcione-%e2%9a%99%ef%b8%8f/",
+     "partners": []
+    }
+   ]
+  },
+  {
+   "id": "cantabria",
+   "name": {
+    "es": "Cantabria",
+    "en": "Cantabria",
+    "ja": "Cantabria"
+   },
+   "region": {
+    "es": "IES Estelas",
+    "en": "IES Estelas",
+    "ja": "IES Estelas"
+   },
+   "lonlat": [
+    -4.05,
+    43.25
+   ],
+   "events": [
+    {
+     "id": "ev60",
+     "year": 2026,
+     "month": 6,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "IES Estelas, con Avannubo",
+      "en": "IES Estelas, with Avannubo",
+      "ja": "IES Estelas（Avannubo と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/motivacion-tecnologia-y-talento-joven-asi-fue-mi-jornada-en-el-ies-estelas-de-cantabria-con-avannubo/",
+     "partners": [
+      "Avannubo"
+     ]
+    },
+    {
+     "id": "ev61",
+     "year": 2026,
+     "month": 6,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "IES Estelas · Campus Fermax",
+      "en": "IES Estelas · Campus Fermax",
+      "ja": "IES Estelas · Campus Fermax"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/campus-fermax-y-fp-una-alianza-real-que-impulsa-talento-tecnico-en-el-ies-estelas-de-cantabria/",
+     "partners": [
+      "Fermax"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "valencia",
+   "name": {
+    "es": "Valencia",
+    "en": "Valencia",
+    "ja": "Valencia"
+   },
+   "region": {
+    "es": "Valencia y Alzira",
+    "en": "Valencia and Alzira",
+    "ja": "バレンシアとアルシラ"
+   },
+   "lonlat": [
+    -0.38,
+    39.47
+   ],
+   "events": [
+    {
+     "id": "ev67",
+     "year": 2026,
+     "month": 9,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Centro de FP Xabec · Ruta Finder",
+      "en": "Xabec Vocational Training Centre · Finder Route",
+      "ja": "Xabec 職業教育センター · Finder ルート"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/ruta-finder-26%e2%80%b2-en-valencia-formacion-que-impulsa-talento-en-el-centro-de-fp-xabec/",
+     "partners": [
+      "Finder",
+      "Xabec"
+     ]
+    },
+    {
+     "id": "ev66",
+     "year": 2026,
+     "month": 4,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Xabec, con BAXI",
+      "en": "Xabec, with BAXI",
+      "ja": "Xabec（BAXI と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/cuando-la-formacion-profesional-se-vive-en-primera-persona-una-jornada-en-xabec-valencia-junto-a-baxi/",
+     "partners": [
+      "BAXI",
+      "Xabec"
+     ]
+    },
+    {
+     "id": "ev64",
+     "year": 2026,
+     "month": 3,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "CIFP Luis Suñer (Alzira)",
+      "en": "CIFP Luis Suñer (Alzira)",
+      "ja": "CIFP Luis Suñer (Alzira)"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/visitando-el-cifp-luis-suner-de-alzira-innovacion-talento-y-formacion-profesional-conectada-con-la-industria/",
+     "partners": []
+    },
+    {
+     "id": "ev65",
+     "year": 2026,
+     "month": 3,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Centro de FP Xabec",
+      "en": "Xabec Vocational Training Centre",
+      "ja": "Xabec 職業教育センター"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/cuando-la-formacion-profesional-conecta-con-el-futuro-una-experiencia-en-xabec-valencia/",
+     "partners": [
+      "Xabec"
+     ]
+    },
+    {
+     "id": "ev62",
+     "year": 2025,
+     "month": 11,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Escuela Profesional Xavier",
+      "en": "Escuela Profesional Xavier",
+      "ja": "Escuela Profesional Xavier"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/descubriendo-la-escuela-profesional-xavier/",
+     "partners": []
+    },
+    {
+     "id": "ev63",
+     "year": 2025,
+     "month": 11,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Sede central de FERMAX · Pasarela al Empleo",
+      "en": "FERMAX headquarters · Pathway to Employment",
+      "ja": "FERMAX 本社 · 就職への架け橋"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/una-jornada-inspiradora-en-la-sede-central-de-fermax-programa-pasarela-al-empleo/",
+     "partners": [
+      "Fermax"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alicante",
+   "name": {
+    "es": "Alicante",
+    "en": "Alicante",
+    "ja": "Alicante"
+   },
+   "region": {
+    "es": "Alicante",
+    "en": "Alicante",
+    "ja": "Alicante"
+   },
+   "lonlat": [
+    -0.48,
+    38.35
+   ],
+   "events": [
+    {
+     "id": "ev70",
+     "year": 2026,
+     "month": 6,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "CIPFP Canastell, con ABB",
+      "en": "CIPFP Canastell, with ABB",
+      "ja": "CIPFP Canastell（ABB と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/cipfp-canastell-y-abb-construyendo-juntos-caminos-duales-hacia-el-futuro-de-la-formacion-profesional/",
+     "partners": [
+      "ABB"
+     ]
+    },
+    {
+     "id": "ev69",
+     "year": 2026,
+     "month": 4,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "CIPFP El Canastell",
+      "en": "CIPFP El Canastell",
+      "ja": "CIPFP El Canastell"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/la-formacion-profesional-como-motor-del-futuro-energetico-mi-paso-por-el-cipfp-el-canastell-en-alicante/",
+     "partners": []
+    },
+    {
+     "id": "ev68",
+     "year": 2025,
+     "month": 3,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "IES Cavanilles, con José Rubio",
+      "en": "IES Cavanilles, with José Rubio",
+      "ja": "IES Cavanilles（José Rubio と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/emotiva-jornada-con-jose-rubio-en-el-ies-cavanilles/",
+     "partners": []
+    }
+   ]
+  },
+  {
+   "id": "cieza",
+   "name": {
+    "es": "Cieza",
+    "en": "Cieza",
+    "ja": "Cieza"
+   },
+   "region": {
+    "es": "Región de Murcia",
+    "en": "Region of Murcia",
+    "ja": "ムルシア州"
+   },
+   "lonlat": [
+    -1.42,
+    38.24
+   ],
+   "events": [
+    {
+     "id": "ev74",
+     "year": 2026,
+     "month": 9,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "IES Los Albares, con Schneider Electric",
+      "en": "IES Los Albares, with Schneider Electric",
+      "ja": "IES Los Albares（Schneider Electric と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/impulsando-el-orgullo-tecnico-en-el-ies-los-albares-en-cieza-murcia-con-schneider-electric/",
+     "partners": [
+      "Schneider"
+     ]
+    },
+    {
+     "id": "ev75",
+     "year": 2026,
+     "month": 9,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "IES Los Albares, con MAXGE",
+      "en": "IES Los Albares, with MAXGE",
+      "ja": "IES Los Albares（MAXGE と共同）"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/maxge-y-fp-inspirando-talento-tecnico-en-el-ies-los-albares-de-murcia/",
+     "partners": []
+    },
+    {
+     "id": "ev73",
+     "year": 2026,
+     "month": 5,
+     "day": null,
+     "type": "aula",
+     "venue": {
+      "es": "IES Los Albares",
+      "en": "IES Los Albares",
+      "ja": "IES Los Albares"
+     },
+     "text": {
+      "es": "El libro inspira al alumnado de FP del instituto.",
+      "en": "The book inspires the school’s vocational-training students.",
+      "ja": "本が学校の職業教育の生徒たちに刺激を与えました。"
+     },
+     "url": "https://antoniruiz.com/construyendo-caminos-duales-ies-los-albares-cieza/",
+     "partners": []
+    },
+    {
+     "id": "ev72",
+     "year": 2025,
+     "month": 4,
+     "day": null,
+     "type": "visita",
+     "venue": {
+      "es": "CROEM, Murcia",
+      "en": "CROEM, Murcia",
+      "ja": "CROEM, Murcia"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/%f0%9f%93%8dvisita-a-croem-en-la-region-de-murcia-encuentro-con-la-formacion-profesional-y-el-mundo-empresarial/",
+     "partners": []
+    },
+    {
+     "id": "ev71",
+     "year": 2024,
+     "month": 12,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "IES Los Albares",
+      "en": "IES Los Albares",
+      "ja": "IES Los Albares"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/ies-los-albares-de-cieza-innovacion-y-excelencia-educativa-en-la-region-de-murcia/",
+     "partners": []
+    }
+   ]
+  },
+  {
+   "id": "sevilla",
+   "name": {
+    "es": "Sevilla",
+    "en": "Sevilla",
+    "ja": "Sevilla"
+   },
+   "region": {
+    "es": "Andalucía",
+    "en": "Andalucía",
+    "ja": "Andalucía"
+   },
+   "lonlat": [
+    -5.98,
+    37.39
+   ],
+   "events": [
+    {
+     "id": "ev79",
+     "year": 2026,
+     "month": 3,
+     "day": null,
+     "type": "charla",
+     "venue": {
+      "es": "Salesianos Santísima Trinidad",
+      "en": "Salesianos Santísima Trinidad",
+      "ja": "Salesianos Santísima Trinidad"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/salesianos-santisima-trinidad-sevilla-fp/",
+     "partners": []
+    },
+    {
+     "id": "ev78",
+     "year": 2025,
+     "month": 10,
+     "day": null,
+     "type": "aula",
+     "venue": {
+      "es": "Jornada en Sevilla",
+      "en": "Event in Seville",
+      "ja": "セビリアでのイベント"
+     },
+     "text": {
+      "es": "Una jornada con el libro como punto de partida.",
+      "en": "An event with the book as its starting point.",
+      "ja": "本を出発点にした一日。"
+     },
+     "url": "https://antoniruiz.com/construyendo-caminos-duales-en-sevilla-una-jornada-para-creer-en-el-futuro/",
+     "partners": []
+    },
+    {
+     "id": "ev77",
+     "year": 2025,
+     "month": 5,
+     "day": null,
+     "type": "entrega",
+     "venue": {
+      "es": "EPYME",
+      "en": "EPYME",
+      "ja": "EPYME"
+     },
+     "text": {
+      "es": "El libro llega a EPYME.",
+      "en": "The book reaches EPYME.",
+      "ja": "本が EPYME に届きました。"
+     },
+     "url": "https://antoniruiz.com/%f0%9f%93%98-construyendo-caminos-duales-llega-a-epyme-formacion-profesional-presente-y-futuro-desde-sevilla/",
+     "partners": []
+    },
+    {
+     "id": "ev76",
+     "year": 2025,
+     "month": 4,
+     "day": null,
+     "type": "entrega",
+     "venue": {
+      "es": "Dos Hermanas",
+      "en": "Dos Hermanas",
+      "ja": "ドス・エルマナス"
+     },
+     "text": {
+      "es": "El libro, en buenas manos en Dos Hermanas.",
+      "en": "The book, in good hands in Dos Hermanas.",
+      "ja": "本は、ドス・エルマナスで良い人の手に渡りました。"
+     },
+     "url": "https://antoniruiz.com/construyendo-caminos-duales-en-buenas-manos-desde-dos-hermanas-sevilla/",
+     "partners": []
+    }
+   ]
+  },
+  {
+   "id": "palma-del-rio",
+   "name": {
+    "es": "Palma del Río",
+    "en": "Palma del Río",
+    "ja": "パルマ・デル・リオ"
+   },
+   "region": {
+    "es": "Córdoba",
+    "en": "Córdoba",
+    "ja": "Córdoba"
+   },
+   "lonlat": [
+    -5.28,
+    37.7
+   ],
+   "events": [
+    {
+     "id": "ev80",
+     "year": 2025,
+     "month": 10,
+     "day": null,
+     "type": "presentacion",
+     "venue": {
+      "es": "Salesianos Palma del Río, con Fermax",
+      "en": "Salesianos Palma del Río, with Fermax",
+      "ja": "Salesianos Palma del Río（Fermax と共同）"
+     },
+     "text": {
+      "es": "Presentación del libro junto a Fermax.",
+      "en": "Book presentation together with Fermax.",
+      "ja": "Fermax と共同での出版発表。"
+     },
+     "url": "https://antoniruiz.com/inspirando-desde-la-formacion-profesional-presentacion-de-construyendo-caminos-duales-en-salesianos-palma-del-rio-junto-a-fermax/",
+     "partners": [
+      "Fermax"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "malaga",
+   "name": {
+    "es": "Málaga",
+    "en": "Málaga",
+    "ja": "Málaga"
+   },
+   "region": {
+    "es": "Málaga",
+    "en": "Málaga",
+    "ja": "Málaga"
+   },
+   "lonlat": [
+    -4.42,
+    36.72
+   ],
+   "events": [
+    {
+     "id": "ev82",
+     "year": 2026,
+     "month": 9,
+     "day": null,
+     "type": "visita",
+     "venue": {
+      "es": "AMAIM · Ruta Finder",
+      "en": "AMAIM · Finder Route",
+      "ja": "AMAIM · Finder ルート"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/formacion-que-conecta-talento-y-empresa-mi-visita-a-amaim-dentro-de-la-ruta-finder-26%e2%80%b2/",
+     "partners": [
+      "Finder"
+     ]
+    },
+    {
+     "id": "ev81",
+     "year": 2025,
+     "month": 5,
+     "day": null,
+     "type": "visita",
+     "venue": {
+      "es": "AMAIM",
+      "en": "AMAIM",
+      "ja": "AMAIM"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/visita-a-amaim-malaga-un-compromiso-ejemplar-con-las-empresas-instaladoras-y-la-formacion-continua/",
+     "partners": []
+    }
+   ]
+  },
+  {
+   "id": "tenerife",
+   "name": {
+    "es": "Tenerife",
+    "en": "Tenerife",
+    "ja": "Tenerife"
+   },
+   "region": {
+    "es": "Canarias",
+    "en": "Canary Islands",
+    "ja": "カナリア諸島"
+   },
+   "lonlat": [
+    -16.25,
+    28.47
+   ],
+   "events": [
+    {
+     "id": "ev83",
+     "year": 2025,
+     "month": 10,
+     "day": null,
+     "type": "entrega",
+     "venue": {
+      "es": "APIGASTE",
+      "en": "APIGASTE",
+      "ja": "APIGASTE"
+     },
+     "text": {
+      "es": "Entrega del libro a APIGASTE.",
+      "en": "Book handed over to APIGASTE.",
+      "ja": "APIGASTE への本の贈呈。"
+     },
+     "url": "https://antoniruiz.com/%f0%9f%93%98-entrega-de-construyendo-caminos-duales-a-apigaste-en-tenerife/",
+     "partners": []
+    }
+   ]
+  }
+ ]
+}
