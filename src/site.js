@@ -31,8 +31,14 @@
       var sl = $('.sl', p), its = $$('li', sl), pv = $('.pv', p), nx = $('.nx2', p), n = $('[data-i]', p), cur = 0;
       function set(i) {
         cur = i; if (n) { n.textContent = i + 1; pv.disabled = i === 0; nx.disabled = i === its.length - 1; }
-        its.forEach(function (li, k) { var v = $('video', li); if (!v) return; if (k === i && p.classList.contains('on') && vis && !calm.matches) { var q = v.play(); if (q) q.catch(function () {}); } else v.pause(); });
+        its.forEach(function (li, k) { var v = $('video', li); if (!v) return; if (k === i && p.classList.contains('on') && vis && !calm.matches && !v.held) { var q = v.play(); if (q) q.catch(function () {}); } else v.pause(); });
       }
+      /* Un mismo botón para todos los vídeos, sean reels o diapositivas. */
+      its.forEach(function (li) { var v = $('video', li), b = $('.vp', li); if (!v) return;
+        function st() { b.classList.toggle('on', !v.paused); b.setAttribute('aria-label', v.paused ? b.dataset.off : b.dataset.on); }
+        v.addEventListener('play', st); v.addEventListener('pause', st);
+        b.addEventListener('click', function () { if (v.paused) { v.held = false; v.play(); } else { v.held = true; v.pause(); } });
+      });
       p.sync = function () { set(cur); };
       function go(i) { sl.scrollTo({ left: its[i].offsetLeft - its[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' }); }
       sl.addEventListener('scroll', function () { var i = Math.round(sl.scrollLeft / sl.clientWidth); if (i !== cur && its[i]) set(i); }, { passive: true });
@@ -48,7 +54,6 @@
     }); });
     /* Los vídeos solo se cargan y reproducen con el visor en pantalla. */
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; ps.forEach(function (p) { p.sync(); }); }, { rootMargin: '-15% 0px' }).observe($('.posts', box)); else vis = true;
-    $$('.play', box).forEach(function (b) { var v = $('video', b); b.addEventListener('click', function () { if (v.paused) { v.play(); b.classList.add('on'); } else { v.pause(); b.classList.remove('on'); } }); });
   }
 
   function japan() {
