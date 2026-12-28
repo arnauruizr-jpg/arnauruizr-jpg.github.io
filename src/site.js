@@ -155,7 +155,7 @@
       if (!box) return; box.classList.toggle('in', on); z.textContent = on ? z.dataset.on : z.dataset.off;
       if (on) { box.scrollLeft = (box.scrollWidth - box.clientWidth) * x; box.scrollTop = (box.scrollHeight - box.clientHeight) * y; }
     }
-    function set(k) { i = (k + items.length) % items.length; zoom(false); img.src = items[i].dataset.full; img.alt = $('img', items[i]).alt; cap.textContent = (items[i].dataset.txt ? items[i].dataset.txt + ' · ' : '') + (i + 1) + ' / ' + items.length; }
+    function set(k) { i = (k + items.length) % items.length; document.dispatchEvent(new CustomEvent('foto', { detail: items[i] })); zoom(false); img.src = items[i].dataset.full; img.alt = $('img', items[i]).alt; cap.textContent = (items[i].dataset.txt ? items[i].dataset.txt + ' · ' : '') + (i + 1) + ' / ' + items.length; }
     items.forEach(function (b, k) { b.addEventListener('click', function () { if (b.dataset.drag) return; set(k); d.showModal(); }); });
     if (box) {
       img.addEventListener('click', function (e) { var r = img.getBoundingClientRect(); zoom(!box.classList.contains('in'), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
@@ -168,6 +168,21 @@
   }
 
   /* Tira de fotos: flechas y arrastre con el ratón; con el dedo desliza sola. */
+  function mapamundi() {
+    var m = $('.mm'); if (!m) return;
+    var f = $$('.sit', m), b = $$('[data-s]', m); m.classList.add('js');
+    function sel(n) {
+      f.forEach(function (x, k) { x.classList.toggle('on', k === n); });
+      b.forEach(function (x) { x.setAttribute('aria-pressed', +x.dataset.s === n); });
+      var l = $('.mlis', m), c = l && $('[data-s="' + n + '"]', l); if (c && l.scrollWidth > l.clientWidth) l.scrollTo({ left: c.offsetLeft - l.clientWidth / 2 + c.offsetWidth / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+    }
+    b.forEach(function (x) {
+      x.addEventListener('click', function () { sel(+x.dataset.s); });
+      x.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') sel(+x.dataset.s); });
+      x.addEventListener('focus', function () { if (x.matches(':focus-visible')) sel(+x.dataset.s); });
+    });
+    document.addEventListener('foto', function (e) { var g = e.detail.closest('.sit'); if (g) sel(+g.dataset.n); });
+  }
   function strip() {
     $$('.tirabox').forEach(function (box) {
     var s = $('.tira', box), l = $('[data-l]', box), r = $('[data-r]', box), x0 = 0, s0 = 0, down = false;
@@ -184,7 +199,7 @@
   function init() {
     if (window.__arnau) return; if (!$('.site')) return; window.__arnau = true;
     document.documentElement.classList.add('js');
-    [home, japan, map, network, posts, seen, lightbox, strip].forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
+    [home, japan, map, network, posts, seen, lightbox, strip, mapamundi].forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
   }
   window.ArnauSite = { init: init };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

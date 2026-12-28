@@ -78,10 +78,45 @@ def quien():
 <section class="wrap sec rule" aria-labelledby="t-id"><h2 id="t-id">{T("Idiomas","Languages","言語")}</h2><ul class="langs"><li><b lang="es">Hola</b><span>{T("Español, nativo","Spanish, native","スペイン語・母語")}</span></li><li><b lang="ca">Bon dia</b><span>{T("Catalán, nativo","Catalan, native","カタルーニャ語・母語")}</span></li><li><b lang="en">Hello</b><span>{T("Inglés, avanzado","English, advanced","英語・上級")}</span></li><li><b lang="ja">こんにちは</b><span>{T("Japonés, básico, aprendido allí","Japanese, basic, learned there","日本語・初級（現地で習得）")}</span></li></ul></section>{ridge("quien-soy")}'''
     return dict(title=T('Sobre mí | Arnau Ruiz Roca, marketing digital','About | Arnau Ruiz Roca, digital marketing','プロフィール | Arnau Ruiz Roca'),desc=T('Experiencia, habilidades e idiomas de Arnau Ruiz Roca: marketing integral, Meta Ads, contenido y comunicación de marca.','Experience, skills and languages of Arnau Ruiz Roca: integrated marketing, Meta Ads, content and brand communication.','Arnau Ruiz Rocaの職歴、スキル、言語。統合マーケティング、Meta広告、コンテンツ、ブランドコミュニケーション。'),body=body,h=3500)
 # Tira de fotos: archivo, texto. Para añadir una, pasa el original por src/images.py y ponla aquí.
-FOTOS=[('viajes-surf',('Surf al atardecer','Surfing at sunset','夕暮れのサーフィン')),('japon-anden-arashiyama',('Andén en Arashiyama, Kioto','Platform in Arashiyama, Kyoto','京都・嵐山の駅のホーム')),('viajes-fuji',('El monte Fuji entre nubes','Mount Fuji among the clouds','雲の中の富士山')),('viajes-tailandia',('Tailandia','Thailand','タイ')),('japon-puente-rojo',('Un puente rojo, Japón','A red bridge, Japan','赤い橋、日本')),('viajes-yokohama',('Yokohama','Yokohama','横浜')),('japon-parque',('Parque y rascacielos, Japón','Park and skyscrapers, Japan','公園と高層ビル、日本')),('viajes-malta',('Malta','Malta','マルタ')),('japon-rio-montanas',('Río entre montañas, Japón','River among mountains, Japan','山あいの川、日本'))]
+MM=data('mapamundi.json')
+# Sitios del mapa de «Viajar»: clave, nombre, pie, imagen, encuadre, autor en Unsplash (None = foto de Arnau)
+SITIOS=[('japon',('Japón','Japan','日本'),('El monte Fuji entre nubes','Mount Fuji among the clouds','雲の中の富士山'),'viajes-fuji',None),
+ ('tailandia',('Tailandia','Thailand','タイ'),('Gran Palacio, Bangkok','Grand Palace, Bangkok','バンコクの王宮'),'viajes-tailandia',None),
+ ('kuwait',('Kuwait','Kuwait','クウェート'),('Las Kuwait Towers','The Kuwait Towers','クウェート・タワー'),'mapa-kuwait',('Masrur Rahman','RvBN5Maxg5c')),
+ ('nyork',('Nueva York','New York','ニューヨーク'),('Manhattan','Manhattan','マンハッタン'),'mapa-nyork',('Fabien Bazanegue','fEdPmPFLhLw')),
+ ('dominicana',('República Dominicana','Dominican Republic','ドミニカ共和国'),('Una playa del Caribe','A Caribbean beach','カリブ海のビーチ'),'mapa-dominicana',('Alexis Plasencia','tTHLZtGL4Os')),
+ ('holanda',('Holanda','Netherlands','オランダ'),('Canal de Ámsterdam','Amsterdam canal','アムステルダムの運河'),'mapa-holanda',('Jonne Mäkikyrö','knbve9xxH4U')),
+ ('belgica',('Bélgica','Belgium','ベルギー'),('Gante al anochecer','Ghent at dusk','夕暮れのゲント'),'mapa-belgica',('Christian Lue','bKYVb8IW_7U')),
+ ('copenhague',('Copenhague','Copenhagen','コペンハーゲン'),('Nyhavn','Nyhavn','ニューハウン'),'mapa-copenhague',('Julia Cheperis','mEwH5vb1f6A')),
+ ('paris',('París','Paris','パリ'),('Montmartre','Montmartre','モンマルトル'),'mapa-paris',('Jeff Frenette','NLrBr0KQRLg')),
+ ('marsella',('Marsella','Marseille','マルセイユ'),('El Puerto Viejo','The Old Port','旧港'),'mapa-marsella',('Rémi Metin','VmiC2eitwBw')),
+ ('alpes',('Alpes','Alps','アルプス'),('Cerca de Chamonix','Near Chamonix','シャモニー近郊'),'mapa-alpes',('Daniel J. Schwarz','XtNw_dYrLyQ')),
+ ('pirineos',('Pirineos','Pyrenees','ピレネー山脈'),('San Juan de Plan, Huesca','San Juan de Plan, Spain','スペイン、サン・フアン・デ・プラン'),'mapa-pirineos',('Dina Spencer','Z3xzpCS_39Y')),
+ ('milan',('Milán','Milan','ミラノ'),('El Duomo','The Duomo','ミラノ大聖堂'),'mapa-milan',('Caleb Stokes','xEQLO9EGu64')),
+ ('roma',('Roma','Rome','ローマ'),('El Coliseo, al final de la calle','The Colosseum, at the end of the street','通りの先のコロッセオ'),'mapa-roma',('Jason Steele','bs_j7bVA8kQ')),
+ ('bucarest',('Bucarest','Bucharest','ブカレスト'),('Palacio del Parlamento','Palace of the Parliament','国民の館'),'mapa-bucarest',('Liliana Moraru','nYfOXFVMSCk')),
+ ('malta',('Malta','Malta','マルタ'),('La Valeta','Valletta','バレッタ'),'viajes-malta',None),
+ ('tunez',('Túnez','Tunisia','チュニジア'),('Sidi Bou Said','Sidi Bou Said','シディ・ブ・サイド'),'mapa-tunez',('Ayoub Chebbi','sOYnDSB7clQ')),
+ ('marruecos',('Marruecos','Morocco','モロッコ'),('Medina de Marrakech','Marrakech medina','マラケシュの旧市街'),'mapa-marruecos',('Mounir Abdi','oC8VCuNYKtE'))]
+def mapamundi():
+    mia=T('Foto mía','My photo','撮影：Arnau')
+    def mapa(k,extra=''):
+        m=MM[k]; pins=''
+        for n,(c,nom,*_) in enumerate(SITIOS):
+            z,x,y=MM['pin'][c]
+            if z==k: pins+=f'<button type="button" class="mpin{" iz" if x>74 else ""}" data-s="{n}" style="left:{x}%;top:{y}%"'+(' aria-pressed="true"' if n==0 else ' aria-pressed="false"')+f'><span>{T(*nom)}</span></button>'
+        return f'<div class="mapam {k}" style="aspect-ratio:{m["W"]}/{m["H"]}"><svg viewBox="0 0 {m["W"]} {m["H"]}" aria-hidden="true"><path d="{m["all"]}" fill="#2b2a28"/><path d="{m["vis"]}" fill="#6d5a40"/></svg>{extra}{pins}</div>'
+    mx,my,mw,mh=MM['marco']; marco=f'<i class="marco" style="left:{mx}%;top:{my}%;width:{mw}%;height:{mh}%" aria-hidden="true"></i>'
+    fig=''
+    for n,(c,nom,pie,im,au) in enumerate(SITIOS):
+        a=f'{T(*nom)}. {T(*pie)}'; cr=mia if not au else T('Foto','Photo','写真')+': '+ext('https://unsplash.com/photos/'+au[1],au[0]+', Unsplash','')
+        fig+=f'<figure class="sit{" on" if n==0 else ""}" data-n="{n}"><button type="button" data-full="{url(im,1200)}" data-txt="{esc(a)}">{img(im,a,"(max-width:820px) 100vw, 38vw")}</button><figcaption><strong class="d">{T(*nom)}</strong><span>{T(*pie)}</span><small>{cr}</small></figcaption></figure>'
+    lista=''.join(f'<li><button type="button" data-s="{n}"'+(' aria-pressed="true"' if n==0 else ' aria-pressed="false"')+f'>{T(*x[1])}</button></li>' for n,x in enumerate(SITIOS))
+    return f'''<section class="wrap sec viajo" aria-labelledby="t-v"><h2 id="t-v">{T("Viajar","Travelling","旅をすること")}</h2><p class="lead" style="margin-top:16px">{T("Me gusta mucho conocer sitios nuevos. Pasa por el mapa para ver dónde he estado.","I love getting to know new places. Move over the map to see where I have been.","新しい場所を知るのが大好きです。地図をたどって、訪れた場所をご覧ください。")}</p>
+<div class="mm"><div class="mapas">{mapa("mundo",marco)}{mapa("europa")}<ul class="mlis" aria-label="{T("Lugares","Places","場所")}">{lista}</ul></div><div class="sits">{fig}</div></div></section>'''
 ARTE=[]  # fotografías propias de Arnau: al añadirlas aparece la sección «Hacer fotos»
 def lightbox(first=None):
-    return f'''<dialog class="lb" aria-label="{T("Foto ampliada","Enlarged photo","拡大写真")}"><div class="bar"><span data-cap></span><button type="button" class="ctl" data-x>{T("Cerrar","Close","閉じる")}</button></div><div class="zoom"><img src="{url(first or FOTOS[0][0],1600)}" alt=""></div><div class="bar"><button type="button" class="ctl" data-p>← {T("Anterior","Previous","前へ")}</button><button type="button" class="ctl" data-z data-on="{T("Alejar","Zoom out","縮小")}" data-off="{T("Acercar","Zoom in","拡大")}">{T("Acercar","Zoom in","拡大")}</button><button type="button" class="ctl" data-nx>{T("Siguiente","Next","次へ")} →</button></div></dialog>'''
+    return f'''<dialog class="lb" aria-label="{T("Foto ampliada","Enlarged photo","拡大写真")}"><div class="bar"><span data-cap></span><button type="button" class="ctl" data-x>{T("Cerrar","Close","閉じる")}</button></div><div class="zoom"><img src="{url(first or SITIOS[0][3],1200)}" alt=""></div><div class="bar"><button type="button" class="ctl" data-p>← {T("Anterior","Previous","前へ")}</button><button type="button" class="ctl" data-z data-on="{T("Alejar","Zoom out","縮小")}" data-off="{T("Acercar","Zoom in","拡大")}">{T("Acercar","Zoom in","拡大")}</button><button type="button" class="ctl" data-nx>{T("Siguiente","Next","次へ")} →</button></div></dialog>'''
 def aficiones():
     def tira(L,i,h,x):
         if not L: return ''
@@ -89,7 +124,7 @@ def aficiones():
         for n,c in L:
             w,hh=dim(n); t=T(*c); li+=f'<li style="aspect-ratio:{w}/{hh}"><button type="button" data-full="{url(n,1600)}" data-txt="{esc(t)}">{img(n,t,"(max-width:820px) 80vw, 45vw",want=1200)}<span>{t}</span></button></li>'
         return f'''<section class="tirabox" aria-labelledby="{i}"><div class="wrap"><h2 id="{i}">{h}</h2><div class="tb"><p class="lead">{x}</p><div class="tn"><button type="button" class="ctl" data-l aria-label="{T("Fotos anteriores","Previous photos","前の写真")}">←</button><button type="button" class="ctl" data-r aria-label="{T("Fotos siguientes","Next photos","次の写真")}">→</button></div></div></div><ul class="tira" tabindex="0" aria-label="{h}">{li}</ul></section>'''
-    viajar=tira(FOTOS,'t-v',T("Viajar","Travelling","旅をすること"),T("Me gusta mucho conocer sitios nuevos. Estos son algunos de los que me han marcado: desliza y pulsa una foto para verla en grande.","I love getting to know new places. These are some that left a mark: slide along and press a photo to see it large.","新しい場所を知るのが大好きです。心に残った場所の一部を紹介します。スライドして、写真を押すと大きく表示します。"))
+    viajar=mapamundi()
     arte=tira(ARTE,'t-f',T("Hacer fotos","Taking photos","写真を撮ること"),T("Una afición que me gusta mucho. Desliza la tira y pulsa una foto para verla en grande.","A hobby I really enjoy. Slide the strip and press a photo to see it large.","とても好きな趣味です。スライドして、写真を押すと大きく表示します。"))
     dep=lambda k,al,t,x,pos: f'<li><div class="fill">{img(k,al,"(max-width:820px) 100vw, 60vw",want=1024,style="object-position:"+pos)}</div><div class="dt2"><h3 class="d">{t}</h3><p>{x}</p></div></li>'
     body=f'''<section class="big">{img('japon-puente-arashiyama',T('Arnau de espaldas, con mochila, mirando un río entre montañas desde un puente','Arnau from behind with a backpack, looking at a river among mountains from a bridge','橋の上から山あいの川を眺める、バックパック姿のArnauの後ろ姿'),'100vw',True,'object-position:50% 62%')}<div class="wrap"><h1>{T("Lo que me mueve","Beyond the screen","画面の外で")}</h1><p class="lead">{T("Deporte, montaña y sitios nuevos.","Sport, mountains and new places.","スポーツ、山、そして新しい場所。")}</p></div></section>
