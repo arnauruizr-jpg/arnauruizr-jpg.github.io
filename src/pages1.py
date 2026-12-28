@@ -29,7 +29,7 @@ def ridge(cur):
     V=[(0,40,3.4),(18,46,3.4),(37,22,2.5),(62,26,2.7)]; o=''
     for i,(p,n,alt,_,_,l) in enumerate(peaks()):
         x,y,s=V[i]; on=p==cur
-        o+=f'<a href="{href(p)}"'+(' aria-current="true"' if on else '')+f'><span class="rp" aria-hidden="true">{img("cumbres","","90vw",style=f"width:{s*100:.0f}%;margin-left:-{x*s:.0f}%;margin-top:-{y*s*.5628:.0f}%")}</span><b>{l}</b><span>{n}, {num(alt)} m</span>'+(f'<em>{T("Estás aquí","You are here","現在地")}</em>' if on else '')+'</a>'
+        o+=f'<a href="{href(p)}"'+(' aria-current="true"' if on else '')+f'><span class="rp" aria-hidden="true">{img("sierra-dia","","90vw",style=f"width:{s*100:.0f}%;margin-left:-{x*s:.0f}%;margin-top:-{y*s*.5628:.0f}%")}</span><b>{l}</b><span>{n}, {num(alt)} m</span>'+(f'<em>{T("Estás aquí","You are here","現在地")}</em>' if on else '')+'</a>'
     return f'<section class="wrap ridge" aria-labelledby="t-rg"><h2 id="t-rg">{T("Sigue la ruta","Follow the route","ルートを進む")}</h2><nav aria-labelledby="t-rg">{o}</nav></section>'
 def index():
     P=peaks(); K=[T('De dónde vengo','Where I come from','私の出発点'),T('Lo que me mueve','What moves me','私を動かすもの'),T('Lo que me cambió','What changed me','私を変えた経験'),T('Hasta dónde he llegado','How far I’ve come','これまでの到達点')]
@@ -53,7 +53,7 @@ def index():
 <section class="wrap sec rule" id="ruta" aria-labelledby="t-sel"><h2 id="t-sel">{T("Proyectos seleccionados","Selected projects","主なプロジェクト")}</h2>{cards()}</section>'''
     return dict(title=T('Arnau Ruiz Roca | Marketing digital, contenido y marca','Arnau Ruiz Roca | Digital Marketing Portfolio','Arnau Ruiz Roca | デジタルマーケティング ポートフォリオ'),
       desc=T('Portfolio de Arnau Ruiz Roca, profesional de marketing digital, contenido y marca en Barcelona, con experiencia en Tokio.','Portfolio of Arnau Ruiz Roca, a digital marketing, content and brand professional in Barcelona with experience in Tokyo.','バルセロナ在住、東京での経験を持つデジタルマーケティング担当者、Arnau Ruiz Rocaのポートフォリオ。'),body=body,
-      css=f'.site:has(.cima) .end{{--m:max(100vw,760px);border:0;padding-bottom:calc(var(--m)*.17);background:linear-gradient(transparent 70%,#0b0b0b),url({url("cumbres",2400)}) 50% calc(100% + var(--m)*.23)/var(--m) auto no-repeat #0b0b0b}}',h=2600)
+      css=f'.site:has(.cima) .end{{--m:max(100vw,760px);border:0;padding-bottom:calc(var(--m)*.17);background:linear-gradient(transparent 70%,#0b0b0b),url({url("sierra-dia",2400)}) 50% calc(100% + var(--m)*.23)/var(--m) auto no-repeat #0b0b0b}}',h=2600)
 LOGOS={'tandem':[('logo-magic','Màgic BDN Running'),('logo-fcb','FC Barcelona'),('logo-trrf','The Ricky Rubio Foundation')],'sports':[('logo-intersport','INTERSPORT')]}
 def logos(k): return '<ul class="logos">'+''.join(f'<li>{img(n,a,"200px",want=400)}</li>' for n,a in LOGOS[k])+'</ul>'
 MAGIC=lambda: ext('https://www.instagram.com/magicbdnrunning/','@magicbdnrunning')
