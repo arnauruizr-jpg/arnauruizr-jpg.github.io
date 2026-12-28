@@ -10,7 +10,7 @@ class S: lang='es'; canvas=False; blobs={}; used=set()
 def T(es,en,ja): return {'es':es,'en':en,'ja':ja}[S.lang]
 def esc(s): return html.escape(s,quote=True)
 def href(page,frag=''):
-    if S.canvas: return ('En' if S.lang=='en' else '')+BOARD[page]+'.dc.html'
+    if S.canvas: return {'es':'','en':'En','ja':'Ja'}[S.lang]+BOARD[page]+'.dc.html'
     return page+'.html'+frag
 def root(): return '' if S.lang=='es' else '../'
 _F={}
@@ -34,13 +34,13 @@ def img(n,alt,sizes='100vw',eager=False,style='',want=1200):
     if style: a+=f' style="{style}"'
     return f'<img {a}>'
 def ext(u,label,cls='lnk'): return f'<a class="{cls}" href="{u}" target="_blank" rel="noopener">{label}<span class="vh"> ({T("se abre en otra pestaña","opens in a new tab","新しいタブで開きます")})</span></a>'
-NAV=lambda:[('trabajos',T('Proyectos','Work','プロジェクト')),('quien-soy',T('Sobre mí','About','プロフィール')),('japon',T('Japón','Japan','日本')),('aficiones',T('Aficiones','Interests','趣味'))]
+NAV=lambda:[('trabajos',T('Proyectos','Projects','プロジェクト')),('quien-soy',T('Sobre mí','About','プロフィール')),('japon',T('Japón','Japan','日本')),('aficiones',T('Aficiones','Interests','趣味'))]
 def head_html(page):
     section={'5th-essence':'trabajos','antoni-ruiz':'trabajos','masia':'trabajos'}.get(page,page)
     links=''.join(f'<a href="{href(p)}"'+(' aria-current="page"' if p==section else '')+f'>{l}</a>' for p,l in NAV())+f'<a href="#contacto">{T("Contacto","Contact","連絡先")}</a>'
     if S.canvas:
         other=BOARD[page]+'.dc.html'
-        lang=f'<a href="{other}"'+(' aria-current="true"' if S.lang=='es' else '')+f' lang="es">ES</a><a href="En{other}"'+(' aria-current="true"' if S.lang=='en' else '')+' lang="en">EN</a>'
+        lang=''.join(f'<a href="{x}{other}"'+(' aria-current="true"' if l==S.lang else '')+f' lang="{l}">{n}</a>' for l,x,n in [('es','','ES'),('en','En','EN'),('ja','Ja','日本語')])
     else:
         lang=''.join(f'<a href="{(root()+("" if l=="es" else l+"/"))+page}.html" lang="{l}" hreflang="{l}"'+(' aria-current="true"' if l==S.lang else '')+f'>{n}</a>' for l,n in [('es','ES'),('en','EN'),('ja','日本語')])
     ln=T('Idioma','Language','言語'); mn=T('Principal','Main','メイン')
@@ -48,7 +48,7 @@ def head_html(page):
 <header class="top{' over' if page=='index' else ''}"><div class="in"><a class="id" href="{href('index')}">{img('arnau-retrato','','42px',want=640)}<span>Arnau<br>Ruiz Roca</span></a>
 <nav class="nav" aria-label="{mn}">{links}</nav><nav class="lang" aria-label="{ln}">{lang}</nav>
 <details class="menu"><summary><i aria-hidden="true"></i>{T("Menú","Menu","メニュー")}</summary><div class="sheet"><nav class="nav" aria-label="{mn}">{links}</nav><nav class="lang" aria-label="{ln}">{lang}</nav></div></details></div></header>'''
-def crumb(name): return f'<nav class="wrap crumb" aria-label="{T("Ruta","Breadcrumb","パンくず")}"><a href="{href("index")}">{T("Inicio","Home","ホーム")}</a><span aria-hidden="true">/</span><a href="{href("trabajos")}">{T("Proyectos","Work","プロジェクト")}</a><span aria-hidden="true">/</span><span aria-current="page">{name}</span></nav>'
+def crumb(name): return f'<nav class="wrap crumb" aria-label="{T("Ruta","Breadcrumb","パンくず")}"><a href="{href("index")}">{T("Inicio","Home","ホーム")}</a><span aria-hidden="true">/</span><a href="{href("trabajos")}">{T("Proyectos","Projects","プロジェクト")}</a><span aria-hidden="true">/</span><span aria-current="page">{name}</span></nav>'
 def cta_contact(cls='btn pri'): return ext(CONTACT['linkedin'],T('Escríbeme por LinkedIn','Message me on LinkedIn','LinkedInで連絡する'),cls)
 def cv_btns():
     o=''
@@ -56,14 +56,14 @@ def cv_btns():
         if CONTACT[k]: o+=f'<a class="btn" href="{CONTACT[k] if CONTACT[k].startswith("http") else root()+CONTACT[k]}">{l}</a>'
     return o
 def end_html(page):
-    mail=f'<a class="btn" href="mailto:{CONTACT["email"]}">{CONTACT["email"]}</a>' if CONTACT['email'] else ''
-    work='' if page=='trabajos' else f'<a class="btn" href="{href("trabajos")}">{T("Ver proyectos","View work","プロジェクトを見る")}</a>'
+    mail=f'<a class="btn pri" href="mailto:{CONTACT["email"]}">{CONTACT["email"]}</a>' if CONTACT['email'] else ''
+    work='' if page=='trabajos' else f'<a class="btn" href="{href("trabajos")}">{T("Ver proyectos","View projects","プロジェクトを見る")}</a>'
     links=''.join(f'<a href="{href(p)}">{l}</a>' for p,l in NAV())
     note=T('','','<p>日本語版は翻訳です。</p>')
     return f'''<section class="end" id="contacto" aria-labelledby="t-contacto"><div class="wrap"><div><h2 id="t-contacto">{T("¿Hablamos?","Let’s talk","お話ししませんか")}</h2>
 <p class="lead">{T("Estoy en Barcelona, disponible para trabajar en remoto o trasladarme.","I’m based in Barcelona and available for remote work or relocation.","バルセロナ在住です。リモート勤務や転居にも対応できます。")}</p></div>
-<div class="btns">{cta_contact()}{mail}{cv_btns()}{work}</div></div></section>
-<footer class="foot"><div class="wrap"><div><p>Arnau Ruiz Roca · Barcelona</p>{note}</div><nav aria-label="{T("Pie","Footer","フッター")}">{links}{ext(CONTACT["linkedin"],"LinkedIn","")}</nav></div></footer>'''
+<div class="btns">{mail}{cta_contact('btn')}{cv_btns()}{work}</div></div></section>
+<footer class="foot"><div class="wrap"><div><p>Arnau Ruiz Roca · Barcelona</p>{note}</div><nav aria-label="{T("Pie","Footer","フッター")}">{links}{ext(CONTACT["linkedin"],"LinkedIn","")}<a href="mailto:{CONTACT["email"]}">{CONTACT["email"]}</a></nav></div></footer>'''
 def month(y,m,d=None):
     ES='ene feb mar abr may jun jul ago sept oct nov dic'.split(); EN='Jan Feb Mar Apr May Jun Jul Aug Sept Oct Nov Dec'.split()
     return T((f'{d} ' if d else '')+f'{ES[m-1]}{"" if ES[m-1]=="may" else "."} {y}',(f'{d} ' if d else '')+f'{EN[m-1]} {y}',f'{y}年{m}月'+(f'{d}日' if d else ''))

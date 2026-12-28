@@ -42,11 +42,11 @@ def site():
     print(len(urls),'páginas')
 def canvas(dst,css,js,blobs):
     S.canvas=True; S.blobs=blobs; os.makedirs(dst,exist_ok=True); sizes={}
-    for l in ('es','en'):
+    for l in LANGS:
         S.lang=l
         for p in PAGES:
             d,b=render(p); b=re.sub(r'(<(?:img|input|br)\b[^>]*?)\s*/?>',r'\1>',b)
-            name=('En' if l=='en' else '')+BOARD[p]+'.dc.html'; sizes[name]=(d['title'].split(' | ')[0],d['h'],p,l)
+            name={'es':'','en':'En','ja':'Ja'}[l]+BOARD[p]+'.dc.html'; sizes[name]=(d['title'].split(' | ')[0],d['h'],p,l)
             open(os.path.join(dst,name),'w',encoding='utf-8').write(f'''<!doctype html>
 <html lang="{l}">
 <head>
@@ -57,7 +57,7 @@ def canvas(dst,css,js,blobs):
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Hanken+Grotesk:wght@400..800&amp;family=Zen+Kaku+Gothic+New:wght@700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Hanken+Grotesk:wght@400..800&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap">
 <style>
 body{{margin:0}}
 {css}

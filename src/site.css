@@ -405,8 +405,14 @@ html:not(.js) .gal{display:block;position:static;height:auto;width:auto}html:not
 /* ---- 3.0: apertura de app y firma ---- */
 .js .apps.entra li{animation:icono .55s cubic-bezier(.2,1.35,.4,1) both}.js .apps.entra li:nth-child(2){animation-delay:.07s}.js .apps.entra li:nth-child(3){animation-delay:.14s}.js .apps.entra li:nth-child(4){animation-delay:.21s}.js .apps.entra li:nth-child(5){animation-delay:.28s}@keyframes icono{from{opacity:0;transform:translateY(26px) scale(.6)}to{opacity:1;transform:none}}
 .vuelo{position:fixed;left:0;top:0;z-index:90;overflow:hidden;pointer-events:none;background:var(--c);background:radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--c),#fff 22%),var(--c) 42%,color-mix(in srgb,var(--c),#000 52%));will-change:transform,width,height;box-shadow:0 20px 60px #000a}.site .vuelo img{position:absolute;left:50%;top:50%;object-fit:cover;max-width:none}
-.firma{position:absolute;left:0;bottom:0;padding:0 0 7px 9px;font:600 10px/1 var(--body);letter-spacing:.09em;text-transform:uppercase;color:#fff;opacity:.88;text-shadow:0 0 3px #000c,0 1px 2px #000a;pointer-events:none;white-space:nowrap}
-.gr .firma{padding:0 0 9px 12px;z-index:1}.gr button span{padding-bottom:26px}.mosa .firma{font-size:8px;padding:0 0 5px 6px;letter-spacing:.06em}.mosa span:first-child .firma{font-size:10px;padding:0 0 8px 10px}
-.hoja{position:relative;margin:auto;flex:none}.hoja .firma{font-size:11px;padding:0 0 11px 13px}.lb:not(.mia) .firma{display:none}
-@media(max-width:820px){.mosa span:not(:first-child) .firma{font-size:6.5px;padding:0 0 4px 4px;letter-spacing:.03em}}
+/* marca de agua: nombre centrado, casi transparente */
+.marca{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:400 clamp(11px,7.4cqw,64px)/1.1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.26;pointer-events:none;white-space:nowrap}
+.gr li,.mosa>span{container-type:inline-size}.hoja .marca{font-size:clamp(17px,2.9vw,46px)}.lb:not(.mia) .marca{display:none}
 @media(prefers-reduced-motion:reduce){.js .apps.entra li{animation:none}}
+/* ---- 3.1: logos, ventanas, cabeceras ---- */
+.land .word{overflow:visible}
+.logos{list-style:none;display:flex!important;flex-wrap:wrap;gap:8px;margin-top:18px!important;padding:0!important}.logos li{display:flex;align-items:center;justify-content:center;width:172px;height:104px;padding:14px 18px;background:#fff}.site .logos img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.enl{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:12px!important}
+.vent.tres i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}.vent.tres i:before{z-index:1}
+@media(min-width:821px){.site .big:has(+.movil)>img{left:auto;right:0;width:68%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 46%);mask-image:linear-gradient(90deg,transparent,#000 46%)}.big:has(+.movil):after{background:linear-gradient(transparent 62%,#0b0b0b)}}
+@media(max-width:820px){.logos li{width:calc(50% - 4px);height:92px}}
