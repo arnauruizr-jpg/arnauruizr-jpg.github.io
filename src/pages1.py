@@ -111,7 +111,24 @@ def mapamundi():
         fig+=f'<figure class="sit" data-n="{n}">{img(im,f"{T(*nom)}. {T(*pie)}","260px")}<figcaption class="d">{T(*nom)}</figcaption></figure>'
     return f'''<section class="wrap sec viajo" aria-labelledby="t-v"><h2 id="t-v">{T("Viajar","Travelling","旅をすること")}</h2><p class="lead" style="margin-top:16px">{T("Me gusta mucho conocer sitios nuevos. Pasa por el mapa para ver dónde he estado.","I love getting to know new places. Move over the map to see where I have been.","新しい場所を知るのが大好きです。地図をたどって、訪れた場所をご覧ください。")}</p>
 <div class="mm"><div class="mapas">{mapa("mundo",marco)}{mapa("europa")}</div><div class="sits">{fig}</div></div></section>'''
-ARTE=[]  # fotografías propias de Arnau: al añadirlas aparece la sección «Hacer fotos»
+# Fotos de Arnau para «Hacer fotos»: archivo y pie
+ARTE=[('foto-kamakura', ('El Gran Buda de Kamakura', 'The Great Buddha of Kamakura', '鎌倉の大仏')),
+ ('foto-ciervo', ('Un ciervo en Nara', 'A deer in Nara', '奈良の鹿')),
+ ('foto-gokokuji', ('Puerta del templo Gokoku-ji, Tokio', 'Gate of Gokoku-ji temple, Tokyo', '東京・護国寺の門')),
+ ('foto-ueno', ('Estanque Shinobazu, Ueno', 'Shinobazu Pond, Ueno', '上野・不忍池')),
+ ('foto-cerezo', ('Cerezo en flor', 'Cherry blossom', '満開の桜')),
+ ('foto-coche', ('Un coche en la calle', 'A car on the street', '街角の車')),
+ ('foto-atardecer', ('Atardecer sobre la ciudad', 'Sunset over the city', '街に沈む夕日')),
+ ('foto-arashiyama', ('Arashiyama, Kioto', 'Arashiyama, Kyoto', '京都・嵐山')),
+ ('foto-todaiji', ('Tōdai-ji, Nara', 'Tōdai-ji, Nara', '奈良・東大寺')),
+ ('foto-sin-cara', ('Sin Cara, en su tren', 'No-Face, on his train', '電車のカオナシ')),
+ ('foto-fuji', ('El monte Fuji', 'Mount Fuji', '富士山')),
+ ('foto-casa-jardin', ('Una casa entre árboles', 'A house among trees', '木々に囲まれた家')),
+ ('foto-totoro', ('Totoro bajo el paraguas', 'Totoro under an umbrella', '傘をさすトトロ')),
+ ('foto-puente', ('Puente rojo sobre el agua', 'Red bridge over the water', '水辺の赤い橋')),
+ ('foto-rio', ('Campos junto al río', 'Fields by the river', '川沿いのグラウンド')),
+ ('foto-casa', ('Una casa con pino', 'A house with a pine tree', '松のある家')),
+ ('foto-shinchan', ('Tienda de Shin-chan', 'Shin-chan shop', 'クレヨンしんちゃんの店'))]
 def lightbox(first=None):
     if not first and not ARTE: return ''
     return f'''<dialog class="lb" aria-label="{T("Foto ampliada","Enlarged photo","拡大写真")}"><div class="bar"><span data-cap></span><button type="button" class="ctl" data-x>{T("Cerrar","Close","閉じる")}</button></div><div class="zoom"><img src="{url(first or ARTE[0][0],1200)}" alt=""></div><div class="bar"><button type="button" class="ctl" data-p>← {T("Anterior","Previous","前へ")}</button><button type="button" class="ctl" data-z data-on="{T("Alejar","Zoom out","縮小")}" data-off="{T("Acercar","Zoom in","拡大")}">{T("Acercar","Zoom in","拡大")}</button><button type="button" class="ctl" data-nx>{T("Siguiente","Next","次へ")} →</button></div></dialog>'''
