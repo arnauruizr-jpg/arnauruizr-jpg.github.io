@@ -422,9 +422,9 @@
       "ja": "Institut Escola del Treball"
      },
      "text": {
-      "es": "La presentación oficial, en la sala donde Einstein dio una conferencia en 1924. Auditorio lleno y Albert Bosch como presentador.",
-      "en": "The official launch, in the hall where Einstein gave a lecture in 1924. A full auditorium, with Albert Bosch as host.",
-      "ja": "1924年にアインシュタインが講演したホールで行われた公式発表会。満員の会場で、司会は Albert Bosch。"
+      "es": "La presentación oficial, en la sala donde Einstein dio una conferencia en 1923. Auditorio lleno y Albert Bosch como presentador.",
+      "en": "The official launch, in the hall where Einstein gave a lecture in 1923. A full auditorium, with Albert Bosch as host.",
+      "ja": "1923年にアインシュタインが講演したホールで行われた公式発表会。満員の会場で、司会は Albert Bosch。"
      },
      "url": "https://antoniruiz.com/%e2%9c%a8-presentacion-de-mi-libro-en-un-lugar-historico-%e2%9c%a8/",
      "partners": [
@@ -770,23 +770,6 @@
    ],
    "events": [
     {
-     "id": "ev51",
-     "year": 2026,
-     "month": 9,
-     "day": null,
-     "type": "charla",
-     "venue": {
-      "es": "Centro de Formación José Ramón Otero · Ruta Finder",
-      "en": "José Ramón Otero Training Centre · Finder Route",
-      "ja": "José Ramón Otero 研修センター · Finder ルート"
-     },
-     "text": null,
-     "url": "https://antoniruiz.com/tecnologia-que-inspira-futuro-mi-visita-al-centro-de-formacion-jose-ramon-otero-dentro-de-la-ruta-finder-26%e2%80%b2/",
-     "partners": [
-      "Finder"
-     ]
-    },
-    {
      "id": "ev50",
      "year": 2026,
      "month": 6,
@@ -849,6 +832,23 @@
      "partners": [
       "Finder",
       "La Salle"
+     ]
+    },
+    {
+     "id": "ev51",
+     "year": 2026,
+     "month": 2,
+     "day": 24,
+     "type": "charla",
+     "venue": {
+      "es": "Centro de Formación José Ramón Otero · Ruta Finder",
+      "en": "José Ramón Otero Training Centre · Finder Route",
+      "ja": "José Ramón Otero 研修センター · Finder ルート"
+     },
+     "text": null,
+     "url": "https://antoniruiz.com/tecnologia-que-inspira-futuro-mi-visita-al-centro-de-formacion-jose-ramon-otero-dentro-de-la-ruta-finder-26%e2%80%b2/",
+     "partners": [
+      "Finder"
      ]
     },
     {
@@ -971,27 +971,6 @@
    ],
    "events": [
     {
-     "id": "ev52",
-     "year": 2026,
-     "month": 9,
-     "day": null,
-     "type": "aula",
-     "venue": {
-      "es": "Maristak Zalla, con Fermax",
-      "en": "Maristak Zalla, with Fermax",
-      "ja": "Maristak Zalla（Fermax と共同）"
-     },
-     "text": {
-      "es": "Antoni también presentó el libro al alumnado de FP.",
-      "en": "Antoni also presented the book to vocational-training students.",
-      "ja": "アントニは職業教育の生徒にも本を紹介しました。"
-     },
-     "url": "https://antoniruiz.com/fermax-y-la-fp-en-maristak-zalla-tecnologia-talento-joven-y-futuro-conectado/",
-     "partners": [
-      "Fermax"
-     ]
-    },
-    {
      "id": "ev55",
      "year": 2026,
      "month": 6,
@@ -1040,6 +1019,27 @@
      "url": "https://antoniruiz.com/impulso-con-finder-del-talento-tecnico-domotica-energia-y-futuro-profesional-para-los-alumnos-de-fp-de-maristas-zalla-bilbao/",
      "partners": [
       "Finder"
+     ]
+    },
+    {
+     "id": "ev52",
+     "year": 2026,
+     "month": 5,
+     "day": 6,
+     "type": "aula",
+     "venue": {
+      "es": "Maristak Zalla, con Fermax",
+      "en": "Maristak Zalla, with Fermax",
+      "ja": "Maristak Zalla（Fermax と共同）"
+     },
+     "text": {
+      "es": "Antoni también presentó el libro al alumnado de FP.",
+      "en": "Antoni also presented the book to vocational-training students.",
+      "ja": "アントニは職業教育の生徒にも本を紹介しました。"
+     },
+     "url": "https://antoniruiz.com/fermax-y-la-fp-en-maristak-zalla-tecnologia-talento-joven-y-futuro-conectado/",
+     "partners": [
+      "Fermax"
      ]
     },
     {

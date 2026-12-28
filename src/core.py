@@ -45,7 +45,7 @@ def head_html(page):
         lang=''.join(f'<a href="{(root()+("" if l=="es" else l+"/"))+page}.html" lang="{l}" hreflang="{l}"'+(' aria-current="true"' if l==S.lang else '')+f'>{n}</a>' for l,n in [('es','ES'),('en','EN'),('ja','日本語')])
     ln=T('Idioma','Language','言語'); mn=T('Principal','Main','メイン')
     return f'''<a class="skip" href="#contenido">{T("Saltar al contenido","Skip to content","本文へ")}</a>
-<header class="top"><div class="in"><a class="id" href="{href('index')}">{img('arnau-retrato','','42px',want=640)}<span>Arnau<br>Ruiz Roca</span></a>
+<header class="top{' over' if page=='index' else ''}"><div class="in"><a class="id" href="{href('index')}">{img('arnau-retrato','','42px',want=640)}<span>Arnau<br>Ruiz Roca</span></a>
 <nav class="nav" aria-label="{mn}">{links}</nav><nav class="lang" aria-label="{ln}">{lang}</nav>
 <details class="menu"><summary><i aria-hidden="true"></i>{T("Menú","Menu","メニュー")}</summary><div class="sheet"><nav class="nav" aria-label="{mn}">{links}</nav><nav class="lang" aria-label="{ln}">{lang}</nav></div></details></div></header>'''
 def crumb(name): return f'<nav class="wrap crumb" aria-label="{T("Ruta","Breadcrumb","パンくず")}"><a href="{href("index")}">{T("Inicio","Home","ホーム")}</a><span aria-hidden="true">/</span><a href="{href("trabajos")}">{T("Proyectos","Work","プロジェクト")}</a><span aria-hidden="true">/</span><span aria-current="page">{name}</span></nav>'

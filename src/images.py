@@ -11,7 +11,7 @@ def load(n):
     return im
 J=[(n,None) for n in ['arnau-retrato.jpg','japon-noche.jpg','japon-metro.jpg','japon-rio-montanas.jpg','japon-bici-rio.jpg','japon-anden-arashiyama.jpg','japon-puente-arashiyama.jpg','japon-metro-interior-v2.jpg','japon-puente-rojo.jpg','viajes-fuji.jpg','viajes-malta.jpg','viajes-surf.jpg','viajes-tailandia.jpg','viajes-yokohama.jpg','montana-hito.jpg','montana-nieve.jpg','aficiones-futbol.jpg','aficiones-jiujitsu.jpg','5th-5th-public.jpg','5th-fisence-public.jpg','5th-mancera-public.jpg','5th-montale-public.jpg','antoni-01-portada.png','antoni-02-barcelona.png','antoni-04-zalla.png','antoni-07-futuro.png','propuesta-montanas-ilustradas-v1.png']]
 # recortes de la zona fotográfica de las piezas (sin rótulos)
-C=[('antoni-02-barcelona.png',(0,290,1080,1030),'evento-escola-treball'),('antoni-04-zalla.png',(0,290,1080,1030),'evento-zalla'),('antoni-05-madrid.png',(0,290,1080,1030),'evento-otero'),('antoni-01-portada.png',(640,622,983,1112),'libro-cubierta')]
+C=[]  # las fotos de Antoni y del libro vienen de los originales de antoniruiz.com
 def save(im,name):
     out=os.path.join(D,'v2'); os.makedirs(out,exist_ok=True)
     ws=[w for w in (640,1200,1672) if w<im.width]+[im.width] if im.width<=1672 else [640,1200,1600]

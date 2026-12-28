@@ -21,7 +21,12 @@ Las URL públicas son las mismas que antes. La versión anterior está en la eti
 
 ## Novedades de la 2.1
 
-- `src/pages1.py`: `PK` define las cuatro cumbres; `index()` genera las señales y la ruta con scroll; `ridge()` la navegación al pie.
+- `src/pages1.py`: `PK` define las cuatro cumbres; `ridge()` la navegación al pie.
 - `src/pages2.py`: `visor()` contiene los 19 posts de las cuatro cuentas; `areels()` los reels de Antoni; `growth()` la gráfica, que lee `docs/data/5th-public-metrics.json`.
 - `src/orgs.py`: las 85 organizaciones, con el texto que las relaciona con los eventos del mapa. Los logos van en `docs/img/v2/logos-2480.webp` en el mismo orden.
 - `docs/video/`: vídeos sin sonido y comprimidos. Solo se cargan al llegar al visor.
+
+## 2.2
+
+- Portada: `index()` en `src/pages1.py`. Las montañas ocupan toda la pantalla; el sol pasa por las cuatro y sigue al cursor. La ruta con scroll se ha retirado.
+- Caso del libro: `libro()` en `src/pages2.py`. Fotos y datos de las crónicas de antoniruiz.com.
