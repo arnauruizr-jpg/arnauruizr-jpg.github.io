@@ -132,15 +132,21 @@ ARTE=[('foto-kamakura', ('El Gran Buda de Kamakura', 'The Great Buddha of Kamaku
 def lightbox(first=None):
     if not first and not ARTE: return ''
     return f'''<dialog class="lb" aria-label="{T("Foto ampliada","Enlarged photo","拡大写真")}"><div class="bar"><span data-cap></span><button type="button" class="ctl" data-x>{T("Cerrar","Close","閉じる")}</button></div><div class="zoom"><img src="{url(first or ARTE[0][0],1200)}" alt=""></div><div class="bar"><button type="button" class="ctl" data-p>← {T("Anterior","Previous","前へ")}</button><button type="button" class="ctl" data-z data-on="{T("Alejar","Zoom out","縮小")}" data-off="{T("Acercar","Zoom in","拡大")}">{T("Acercar","Zoom in","拡大")}</button><button type="button" class="ctl" data-nx>{T("Siguiente","Next","次へ")} →</button></div></dialog>'''
+G={'foto-kamakura':'g','foto-atardecer':'g','foto-fuji':'g','foto-ueno':'w','foto-coche':'w'}  # tamaños en la galería: g grande, w apaisada
+PORTADA=['foto-gokokuji','foto-kamakura','foto-cerezo','foto-arashiyama','foto-ciervo']  # mosaico de la página: la primera va en grande
+def galeria():
+    if not ARTE: return ''
+    N=len(ARTE); pie=dict(ARTE); mos=''; li=''
+    for k,n in enumerate(PORTADA):
+        mas=f'<b>+{N-len(PORTADA)}</b>' if k==len(PORTADA)-1 else ''
+        mos+=f'<span>{img(n,"","(max-width:820px) 50vw, 32vw" if k==0 else "(max-width:820px) 25vw, 16vw",want=640)}{mas}</span>'
+    for n,c in ARTE:
+        t=T(*c); k=G.get(n,''); li+=f'<li{f' class="{k}"' if k else ''}><button type="button" data-full="{url(n,1600)}" data-txt="{esc(t)}">{img(n,t,"(max-width:820px) 100vw, 50vw" if k else "(max-width:820px) 50vw, 25vw",want=1200)}<span>{t}</span></button></li>'
+    return f'''<section class="wrap sec foto" aria-labelledby="t-f"><div class="ftx"><h2 id="t-f">{T("Hacer fotos","Taking photos","写真を撮ること")}</h2><p class="lead">{T("Me gusta la fotografía porque me sirve para recordar los sitios a los que viajo.","I like photography because it helps me remember the places I travel to.","写真が好きなのは、旅した場所を思い出させてくれるからです。")}</p><button type="button" class="btn pri js-only" data-gal>{T(f"Abrir la galería · {N} fotos",f"Open the gallery · {N} photos",f"ギャラリーを開く・{N}枚")}</button></div><button type="button" class="mosa js-only" data-gal aria-label="{T(f"Abrir la galería, {N} fotos",f"Open the gallery, {N} photos",f"ギャラリーを開く、{N}枚")}">{mos}</button></section>
+<dialog class="gal" aria-labelledby="t-g"><div class="gb"><h2 id="t-g">{T("Fotos","Photos","写真")}</h2><span>{N}</span><button type="button" class="ctl" data-gx>{T("Cerrar","Close","閉じる")}</button></div><ul class="gr">{li}</ul></dialog>'''
 def aficiones():
-    def tira(L,i,h,x):
-        if not L: return ''
-        li=''
-        for n,c in L:
-            w,hh=dim(n); t=T(*c); li+=f'<li style="aspect-ratio:{w}/{hh}"><button type="button" data-full="{url(n,1600)}" data-txt="{esc(t)}">{img(n,t,"(max-width:820px) 80vw, 45vw",want=1200)}<span>{t}</span></button></li>'
-        return f'''<section class="tirabox" aria-labelledby="{i}"><div class="wrap"><h2 id="{i}">{h}</h2><div class="tb"><p class="lead">{x}</p><div class="tn"><button type="button" class="ctl" data-l aria-label="{T("Fotos anteriores","Previous photos","前の写真")}">←</button><button type="button" class="ctl" data-r aria-label="{T("Fotos siguientes","Next photos","次の写真")}">→</button></div></div></div><ul class="tira" tabindex="0" aria-label="{h}">{li}</ul></section>'''
     viajar=mapamundi()
-    arte=tira(ARTE,'t-f',T("Hacer fotos","Taking photos","写真を撮ること"),T("Una afición que me gusta mucho. Desliza la tira y pulsa una foto para verla en grande.","A hobby I really enjoy. Slide the strip and press a photo to see it large.","とても好きな趣味です。スライドして、写真を押すと大きく表示します。"))
+    arte=galeria()
     dep=lambda k,al,t,x,pos: f'<li><div class="fill">{img(k,al,"(max-width:820px) 100vw, 60vw",want=1024,style="object-position:"+pos)}</div><div class="dt2"><h3 class="d">{t}</h3><p>{x}</p></div></li>'
     body=f'''<section class="big">{img('japon-puente-arashiyama',T('Arnau de espaldas, con mochila, mirando un río entre montañas desde un puente','Arnau from behind with a backpack, looking at a river among mountains from a bridge','橋の上から山あいの川を眺める、バックパック姿のArnauの後ろ姿'),'100vw',True,'object-position:50% 62%')}<div class="wrap"><h1>{T("Lo que me mueve","Beyond the screen","画面の外で")}</h1><p class="lead">{T("Deporte, montaña y sitios nuevos.","Sport, mountains and new places.","スポーツ、山、そして新しい場所。")}</p></div></section>
 <section class="wrap sec" aria-labelledby="t-d"><h2 id="t-d">{T("El deporte, lo que más me gusta","Sport, what I love most","いちばん好きなのはスポーツ")}</h2><p class="lead" style="margin-top:16px">{T("Uno se juega en equipo y el otro, cuerpo a cuerpo. Los dos me enseñan lo mismo: constancia, respeto y volver a intentarlo.","One is played as a team, the other one-on-one. Both teach me the same: consistency, respect and trying again.","ひとつはチームで、もうひとつは一対一で。どちらも教えてくれるのは、続けること、敬意、もう一度挑むこと。")}</p>

@@ -156,18 +156,19 @@
       if (on) { box.scrollLeft = (box.scrollWidth - box.clientWidth) * x; box.scrollTop = (box.scrollHeight - box.clientHeight) * y; }
     }
     function set(k) { i = (k + items.length) % items.length; zoom(false); img.src = items[i].dataset.full; img.alt = $('img', items[i]).alt; cap.textContent = (items[i].dataset.txt ? items[i].dataset.txt + ' · ' : '') + (i + 1) + ' / ' + items.length; }
-    items.forEach(function (b, k) { b.addEventListener('click', function () { if (b.dataset.drag) return; set(k); d.showModal(); }); });
+    items.forEach(function (b, k) { b.addEventListener('click', function () { set(k); d.showModal(); }); });
     if (box) {
       img.addEventListener('click', function (e) { var r = img.getBoundingClientRect(); zoom(!box.classList.contains('in'), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
       z.addEventListener('click', function () { zoom(!box.classList.contains('in'), .5, .5); });
     }
+    var x0 = null; img.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 && !(box && box.classList.contains('in')) ? e.touches[0].clientX : null; }, { passive: true });
+    img.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) { e.preventDefault(); set(i + (dx < 0 ? 1 : -1)); } });
     $('[data-p]', d).addEventListener('click', function () { set(i - 1); }); $('[data-nx]', d).addEventListener('click', function () { set(i + 1); });
     $('[data-x]', d).addEventListener('click', function () { d.close(); });
     d.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') set(i + 1); if (e.key === 'ArrowLeft') set(i - 1); });
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); d.addEventListener('close', function () { items[i].focus(); });
   }
 
-  /* Tira de fotos: flechas y arrastre con el ratón; con el dedo desliza sola. */
   function mapamundi() {
     var m = $('.mm'); if (!m) return;
     var f = $$('.sit', m), b = $$('.mpin', m), box = $('.sits', m); m.classList.add('js');
@@ -192,23 +193,17 @@
     });
     document.addEventListener('pointerdown', function (e) { if (!e.target.closest('.mpin')) show(); });
   }
-  function strip() {
-    $$('.tirabox').forEach(function (box) {
-    var s = $('.tira', box), l = $('[data-l]', box), r = $('[data-r]', box), x0 = 0, s0 = 0, down = false;
-    function go(k) { s.scrollBy({ left: k * s.clientWidth * .7, behavior: calm.matches ? 'auto' : 'smooth' }); }
-    function ends() { l.disabled = s.scrollLeft < 4; r.disabled = s.scrollLeft > s.scrollWidth - s.clientWidth - 4; }
-    l.addEventListener('click', function () { go(-1); }); r.addEventListener('click', function () { go(1); }); s.addEventListener('scroll', ends, { passive: true }); ends();
-    s.addEventListener('dragstart', function (e) { e.preventDefault(); });
-    s.addEventListener('mousedown', function (e) { down = true; x0 = e.clientX; s0 = s.scrollLeft; $$('button', s).forEach(function (b) { delete b.dataset.drag; }); });
-    window.addEventListener('mousemove', function (e) { if (!down) return; var dx = e.clientX - x0; if (Math.abs(dx) > 6) { s.classList.add('mv'); $$('button', s).forEach(function (b) { b.dataset.drag = 1; }); } s.scrollLeft = s0 - dx; });
-    window.addEventListener('mouseup', function () { if (!down) return; down = false; s.classList.remove('mv'); setTimeout(function () { $$('button', s).forEach(function (b) { delete b.dataset.drag; }); }, 0); });
-    });
+  /* Galería de fotos: se abre a pantalla completa; cada foto se amplía con lightbox(). */
+  function gallery() {
+    var d = $('.gal'), last; if (!d || !d.showModal) return;
+    $$('[data-gal]').forEach(function (b) { b.addEventListener('click', function () { last = b; d.showModal(); d.scrollTop = 0; }); });
+    $('[data-gx]', d).addEventListener('click', function () { d.close(); }); d.addEventListener('close', function () { if (last) last.focus(); });
   }
 
   function init() {
     if (window.__arnau) return; if (!$('.site')) return; window.__arnau = true;
     document.documentElement.classList.add('js');
-    [home, japan, map, network, posts, seen, lightbox, strip, mapamundi].forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
+    [home, japan, map, network, posts, seen, lightbox, gallery, mapamundi].forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
   }
   window.ArnauSite = { init: init };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
