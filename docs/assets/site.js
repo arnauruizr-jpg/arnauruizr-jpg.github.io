@@ -200,10 +200,30 @@
     $('[data-gx]', d).addEventListener('click', function () { d.close(); }); d.addEventListener('close', function () { if (last) last.focus(); });
   }
 
+  /* Aficiones: cada una se abre como una app. Sin JavaScript salen todas seguidas. */
+  function apps() {
+    var nav = $('.apps'), ps = $$('.ap'); if (!nav || !ps.length) return;
+    function open(k, user) {
+      var p = ps.filter(function (x) { return x.id === k; })[0]; if (!p) return false;
+      var ic = $('[data-app="' + k + '"]', nav);
+      ps.forEach(function (x) { x.hidden = x !== p; x.classList.remove('abre'); });
+      $$('a', nav).forEach(function (a) { if (a === ic) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      if (user) {
+        p.style.setProperty('--ox', ic.parentNode.offsetLeft + ic.offsetWidth / 2 + 'px'); void p.offsetWidth; p.classList.add('abre');
+        nav.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' }); $('h2', p).focus({ preventScroll: true });
+        try { history.replaceState(null, '', '#' + k); } catch (e) { /* vista incrustada */ }
+      }
+      return true;
+    }
+    $$('[data-app]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); open(a.dataset.app, true); }); });
+    window.addEventListener('hashchange', function () { open(location.hash.slice(1), true); });
+    if (!open(location.hash.slice(1))) open(ps[0].id);
+  }
+
   function init() {
     if (window.__arnau) return; if (!$('.site')) return; window.__arnau = true;
     document.documentElement.classList.add('js');
-    [home, japan, map, network, posts, seen, lightbox, gallery, mapamundi].forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
+    [home, japan, map, network, posts, seen, lightbox, gallery, mapamundi, apps].forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
   }
   window.ArnauSite = { init: init };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
