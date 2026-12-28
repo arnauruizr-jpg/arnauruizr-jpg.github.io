@@ -211,7 +211,7 @@
     }
     function open(k, user) {
       var p = ps.filter(function (x) { return x.id === k; })[0]; if (!p) return false;
-      var ic = $('[data-app="' + k + '"]', nav); setTimeout(function () { ski(k === 'montana' && !quiet); }, 0);
+      var ic = $('[data-app="' + k + '"]', nav); setTimeout(function () { ski(k === 'deporte' && !quiet); }, 0);
       ps.forEach(function (x) { x.hidden = x !== p; x.classList.remove('abre'); });
       $$('a', nav).forEach(function (a) { if (a === ic) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
       if (user) {

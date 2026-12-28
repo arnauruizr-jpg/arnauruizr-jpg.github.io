@@ -78,7 +78,7 @@ body{margin:0;background:var(--ink)}
 .card .ph{overflow:hidden;background:var(--surface);aspect-ratio:4/3;position:relative}
 .site .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .28s}
 .card:hover .ph img{transform:scale(1.02)}
-.trio{display:grid;grid-template-columns:1.15fr 1fr 1fr;height:100%;gap:3px;background:var(--ink)}.trio>*{min-width:0;min-height:0}
+.duel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .card .d{font-size:clamp(25px,2.5vw,36px);margin-top:20px}
 .site[lang=ja] .card .d{font-size:clamp(22px,2vw,28px)}
 .card .meta{margin-top:12px;font-size:16px;color:var(--grey)}
@@ -418,10 +418,11 @@ html:not(.js) .gal{display:block;position:static;height:auto;width:auto}html:not
 @media(max-width:820px){.logos li{width:calc(50% - 4px);height:92px}}
 /* ---- 3.2: esquí y libros ---- */
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.trio figure{position:relative;margin:0;overflow:hidden;aspect-ratio:2/3;background:var(--surface)}.site .trio img,.trio video{display:block;width:100%;height:100%!important;object-fit:cover}
-.vps{position:absolute;right:10px;bottom:10px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#0b0b0b99;cursor:pointer}.vps:before{content:"";position:absolute;inset:14px 13px 14px 17px;background:var(--ivory);clip-path:polygon(0 0,100% 50%,0 100%)}.vps.on:before{inset:14px 15px;clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
+.vps{position:absolute;z-index:2;right:12px;top:12px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#0b0b0b99;cursor:pointer}.vps:before{content:"";position:absolute;inset:14px 13px 14px 17px;background:var(--ivory);clip-path:polygon(0 0,100% 50%,0 100%)}.vps.on:before{inset:14px 15px;clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
 .balda{display:flex;align-items:flex-end;gap:clamp(24px,4vw,56px)}.balda p{white-space:nowrap}.balda ul{list-style:none;display:flex!important;align-items:flex-end;gap:4px;margin:0!important;padding:0 10px!important;border-bottom:8px solid #3a2f22}.balda p{margin-top:12px!important;padding-left:10px;font-size:16px;color:var(--grey)}
 .balda li{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;writing-mode:vertical-rl;width:var(--w);height:var(--h);padding:22px 0;background:linear-gradient(90deg,#0005,transparent 16%,#ffffff1f 38%,transparent 62%,#0005),var(--b);color:#f5f1e9;border-radius:3px 3px 0 0;transition:transform .25s cubic-bezier(.2,.7,.2,1)}.balda li:before{content:"";position:absolute;inset:11px 0;border:solid #ffffff59;border-width:1px 0;pointer-events:none}.balda li.cl{color:#17130e}.balda li.cl:before{border-color:#0005}
 .balda b{font:400 21px/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em}.site[lang=ja] .balda b{font:900 15px/1.2 var(--ja);flex:none;letter-spacing:0}.balda span{font-size:13px;line-height:1.1;white-space:nowrap}.balda li:only-child,.balda li{flex-wrap:nowrap}
 @media(hover:hover){.balda li:hover{transform:translateY(-8px)}}
-@media(max-width:820px){.trio{grid-template-columns:1fr 1fr}.trio .ski{grid-column:span 2;aspect-ratio:4/5}.balda{gap:14px}.balda ul{gap:2px;padding:0 4px!important}.balda li{width:calc(var(--w)*.72);height:calc(var(--h)*.92);padding:18px 0}.balda b{font-size:16px}.site[lang=ja] .balda b{font-size:13px}.balda span{font-size:11px}.balda p{padding-left:4px;font-size:15px}.ico{width:clamp(50px,15.4vw,66px);height:clamp(50px,15.4vw,66px)}}
+@media(max-width:820px){.duel li.ski{aspect-ratio:1/1}.balda{gap:14px}.balda ul{gap:2px;padding:0 4px!important}.balda li{width:calc(var(--w)*.72);height:calc(var(--h)*.92);padding:18px 0}.balda b{font-size:16px}.site[lang=ja] .balda b{font-size:13px}.balda span{font-size:11px}.balda p{padding-left:4px;font-size:15px}.ico{width:clamp(50px,15.4vw,66px);height:clamp(50px,15.4vw,66px)}}
 @media(max-width:360px){.balda{gap:8px}.balda li{width:calc(var(--w)*.6)}.balda b{font-size:14px}}
+.site .duo figure:first-child img{object-position:50% 66%}@media(min-width:821px){.site .ap .dt2 h3.d{font-size:clamp(34px,4.6vw,66px)}.ap .dt2{padding-inline:clamp(18px,1.8vw,28px)}}
