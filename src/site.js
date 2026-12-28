@@ -155,21 +155,43 @@
     g.forEach(function (x) { o.observe(x); });
   }
 
+  /* Foto o pieza en grande: flechas, teclado y clic para acercar. */
   function lightbox() {
     var d = $('.lb'), items = $$('[data-full]'); if (!d || !items.length || !d.showModal) return;
-    var i = 0, img = $('img', d), cap = $('[data-cap]', d);
-    function set(k) { i = (k + items.length) % items.length; img.src = items[i].dataset.full; img.alt = $('img', items[i]).alt; cap.textContent = (i + 1) + ' / ' + items.length; }
-    items.forEach(function (b, k) { b.addEventListener('click', function () { set(k); d.showModal(); }); });
+    var i = 0, img = $('img', d), cap = $('[data-cap]', d), box = $('.zoom', d), z = $('[data-z]', d);
+    function zoom(on, x, y) {
+      if (!box) return; box.classList.toggle('in', on); z.textContent = on ? z.dataset.on : z.dataset.off;
+      if (on) { box.scrollLeft = (box.scrollWidth - box.clientWidth) * x; box.scrollTop = (box.scrollHeight - box.clientHeight) * y; }
+    }
+    function set(k) { i = (k + items.length) % items.length; zoom(false); img.src = items[i].dataset.full; img.alt = $('img', items[i]).alt; cap.textContent = (items[i].dataset.txt ? items[i].dataset.txt + ' · ' : '') + (i + 1) + ' / ' + items.length; }
+    items.forEach(function (b, k) { b.addEventListener('click', function () { if (b.dataset.drag) return; set(k); d.showModal(); }); });
+    if (box) {
+      img.addEventListener('click', function (e) { var r = img.getBoundingClientRect(); zoom(!box.classList.contains('in'), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
+      z.addEventListener('click', function () { zoom(!box.classList.contains('in'), .5, .5); });
+    }
     $('[data-p]', d).addEventListener('click', function () { set(i - 1); }); $('[data-nx]', d).addEventListener('click', function () { set(i + 1); });
     $('[data-x]', d).addEventListener('click', function () { d.close(); });
     d.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') set(i + 1); if (e.key === 'ArrowLeft') set(i - 1); });
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); d.addEventListener('close', function () { items[i].focus(); });
   }
 
+  /* Tira de fotos: flechas y arrastre con el ratón; con el dedo desliza sola. */
+  function strip() {
+    var s = $('.tira'); if (!s) return;
+    var l = $('[data-l]'), r = $('[data-r]'), x0 = 0, s0 = 0, down = false;
+    function go(k) { s.scrollBy({ left: k * s.clientWidth * .7, behavior: calm.matches ? 'auto' : 'smooth' }); }
+    function ends() { l.disabled = s.scrollLeft < 4; r.disabled = s.scrollLeft > s.scrollWidth - s.clientWidth - 4; }
+    l.addEventListener('click', function () { go(-1); }); r.addEventListener('click', function () { go(1); }); s.addEventListener('scroll', ends, { passive: true }); ends();
+    s.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    s.addEventListener('mousedown', function (e) { down = true; x0 = e.clientX; s0 = s.scrollLeft; $$('button', s).forEach(function (b) { delete b.dataset.drag; }); });
+    window.addEventListener('mousemove', function (e) { if (!down) return; var dx = e.clientX - x0; if (Math.abs(dx) > 6) { s.classList.add('mv'); $$('button', s).forEach(function (b) { b.dataset.drag = 1; }); } s.scrollLeft = s0 - dx; });
+    window.addEventListener('mouseup', function () { if (!down) return; down = false; s.classList.remove('mv'); setTimeout(function () { $$('button', s).forEach(function (b) { delete b.dataset.drag; }); }, 0); });
+  }
+
   function init() {
     if (window.__arnau) return; if (!$('.site')) return; window.__arnau = true;
     document.documentElement.classList.add('js');
-    [home, japan, map, network, posts, seen, lightbox].forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
+    [home, japan, map, network, posts, seen, lightbox, strip].forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
   }
   window.ArnauSite = { init: init };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
