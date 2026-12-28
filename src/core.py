@@ -21,7 +21,7 @@ _dim={}
 def dim(n):
     if n not in _dim: _dim[n]=Image.open(os.path.join(V2,f'{n}-{max(_F[n])}.webp')).size
     return _dim[n]
-def url(n,want=1200):
+def url(n,want=1200):  # variante más pequeña que cubre `want`
     ws=sorted(_F[n]); w=next((x for x in ws if x>=want),ws[-1]); f=f'{n}-{w}.webp'
     if S.canvas: S.used.add(f); return S.blobs.get(f,'/_blob/'+f)
     return f'{root()}img/v2/{f}'

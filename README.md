@@ -18,3 +18,10 @@ GitHub Pages sirve `docs/`. Las páginas se generan; no edites los `.html` a man
 **Añadir un evento:** copia un bloque dentro de su zona y cambia año, mes, tipo, nombre y enlace. Las cifras, el mapa y los filtros se recalculan. Tipos: `charla`, `aula`, `feria`, `visita`, `presentacion`, `entrega` (`aula`, `presentacion` y `entrega` cuentan como libro). Una zona nueva necesita también su punto: `src/map.mjs`.
 
 Las URL públicas son las mismas que antes. La versión anterior está en la etiqueta `antes-portfolio-2`.
+
+## Novedades de la 2.1
+
+- `src/pages1.py`: `PK` define las cuatro cumbres; `index()` genera las señales y la ruta con scroll; `ridge()` la navegación al pie.
+- `src/pages2.py`: `visor()` contiene los 19 posts de las cuatro cuentas; `areels()` los reels de Antoni; `growth()` la gráfica, que lee `docs/data/5th-public-metrics.json`.
+- `src/orgs.py`: las 85 organizaciones, con el texto que las relaciona con los eventos del mapa. Los logos van en `docs/img/v2/logos-2480.webp` en el mismo orden.
+- `docs/video/`: vídeos sin sonido y comprimidos. Solo se cargan al llegar al visor.
