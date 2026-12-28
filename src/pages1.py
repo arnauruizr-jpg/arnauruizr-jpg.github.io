@@ -25,12 +25,18 @@ def peaks():
     N=['Montserrat','La Mola',T('Monte Fuji','Mount Fuji','富士山'),T('Los Alpes','The Alps','アルプス')]
     return [(p,N[i],alt,x,y,L[i]) for i,(p,_,alt,x,y) in enumerate(PK)]
 def ridge(cur):
-    """Las cuatro cumbres como navegación al pie de cada página."""
-    V=[(0,40,3.4),(18,46,3.4),(37,22,2.5),(62,26,2.7)]; o=''
+    """Las cuatro cumbres dibujadas en una sola línea, como navegación al pie de cada página."""
+    G=[('M0 88 L22 86 C30 84 34 78 38 70 C41 60 47 54 52 58 C56 62 57 66 60 68 C62 52 70 40 78 42 C85 44 87 52 89 58 C91 42 99 28 109 29 C119 30 122 42 124 52 C127 40 134 32 142 34 C151 36 153 48 156 58 C160 50 166 48 171 52 C177 57 178 66 182 70 C190 72 196 70 202 74 C214 80 226 82 242 85 L300 88',109,34,17),
+       ('M0 88 L40 84 C56 80 66 76 78 70 L88 56 L112 52 C126 47 138 45 146 45 L146 36 L152 36 L152 29 L156 24 L160 29 L160 36 L172 36 L172 45 C186 47 196 50 206 54 L222 58 L228 70 C240 74 250 80 262 84 L300 88',204,18,11),
+       ('M0 88 C50 82 88 60 126 24 C132 18 136 17 141 18 L150 20 L160 17 C166 17 170 20 175 25 C212 60 250 82 300 88',150,26,24),
+       ('M0 88 L30 80 L52 64 L64 68 L88 44 L98 50 L122 22 L132 30 L152 6 L170 28 L178 22 L198 46 L208 40 L230 62 L240 58 L268 80 L300 88',152,20,14)]
+    o=''
     for i,(p,n,alt,_,_,l) in enumerate(peaks()):
-        x,y,s=V[i]; on=p==cur
-        o+=f'<a href="{href(p)}"'+(' aria-current="true"' if on else '')+f'><span class="rp" aria-hidden="true">{img("sierra-dia","","90vw",style=f"width:{s*100:.0f}%;margin-left:-{x*s:.0f}%;margin-top:-{y*s*.5628:.0f}%")}</span><b>{l}</b><span>{n}, {num(alt)} m</span>'+(f'<em>{T("Estás aquí","You are here","現在地")}</em>' if on else '')+'</a>'
-    return f'<section class="wrap ridge" aria-labelledby="t-rg"><h2 id="t-rg">{T("Sigue la ruta","Follow the route","ルートを進む")}</h2><nav aria-labelledby="t-rg">{o}</nav></section>'
+        on=p==cur; d,x,y,r=G[i]
+        luna='<path class="as" d="M214 -4 a15 15 0 1 0 13 22 a12.5 12.5 0 0 1 -13 -22z"/>' if i==3 else f'<circle class="as" cx="{x}" cy="{y}" r="{r}"/>'
+        o+=f'<a href="{href(p)}"'+(' aria-current="page"' if on else '')+f'><svg viewBox="0 -14 300 104" aria-hidden="true">{luna}<path class="mo" d="{d} L300 90 L0 90z"/><path class="li" d="{d}" pathLength="1"/></svg><b>{l}</b><span>{T("Estás aquí","You are here","現在地") if on else f"{n}, {num(alt)} m"}</span></a>'
+    return f'''<section class="wrap ruta5" aria-labelledby="t-rg"><h2 id="t-rg">{T("Sigue la ruta","Follow the route","ルートを進む")}</h2><nav aria-label="{T("Las cuatro cumbres","The four peaks","4つの山")}">{o}</nav></section>'''
+
 def index():
     P=peaks(); K=[T('De dónde vengo','Where I come from','私の出発点'),T('Lo que me mueve','What moves me','私を動かすもの'),T('Lo que me cambió','What changed me','私を変えた経験'),T('Hasta dónde he llegado','How far I’ve come','これまでの到達点')]
     poly=['0,941 0,515 45,477 83,493 112,453 159,460 197,509 243,540 312,530 335,588 440,650 528,712 598,783 634,941','634,941 598,783 528,712 440,650 335,588 312,530 360,505 499,472 526,448 562,455 650,482 704,496 827,537 845,549 862,625 950,651 959,704 1038,757 1074,810 1056,941','650,482 704,476 813,385 924,285 1000,276 1070,288 1197,361 1408,470 1302,546 1214,607 1144,651 1060,690 980,690 959,704 950,651 862,625 845,549 827,537 704,496','1408,470 1285,405 1340,370 1403,312 1459,340 1513,360 1560,370 1610,355 1672,390 1672,941 1056,941 1074,810 1038,757 959,704 980,690 1060,690 1144,651 1214,607 1302,546']
@@ -41,19 +47,19 @@ def index():
     hit=''.join(f'<a href="{href(P[i][0])}" data-peak="{i+1}" tabindex="-1" aria-hidden="true"><polygon points="{q}"></polygon></a>' for i,q in enumerate(poly))
     SZ='(max-width:820px) 250vw, 105vw'
     foco=''.join(img(f'luz-{i+1}','',SZ,True,want=2400).replace('<img ',f'<img class="foco" data-k="{i+1}" ') for i in range(4))
-    KP=[('+333',T('seguidores en FISENCE en diez semanas','FISENCE followers in ten weeks','FISENCEのフォロワー増（10週間）'),'5th-essence','#resultados'),('+200',T('libros vendidos el primer mes','books sold in the first month','最初の1か月に売れた本'),'antoni-ruiz','#libro'),(T('15,5 mil','15.5K','1.55万'),T('visualizaciones en un solo reel','views on a single reel','1本のリールの再生数'),'antoni-ruiz','#reels'),('8',T('newsletters en cinco semanas','newsletters in five weeks','5週間のニュースレター'),'5th-essence','#email')]
-    kp=''.join(f'<li><a href="{href(p,h)}"><b>{a}</b><span>{b}</span></a></li>' for a,b,p,h in KP)
     body=f'''<section class="cima" data-on="0" aria-labelledby="t-home"><div class="cielo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="escena"><div class="rot" aria-hidden="true">{rot}</div><div class="astro" aria-hidden="true"><div class="halo"></div><div class="sol"><i></i><i></i><i></i></div></div><div class="rot den" aria-hidden="true">{rot}</div>
+<div class="escena"><div class="rot" aria-hidden="true">{rot}</div><div class="astro" aria-hidden="true"><div class="halo"><i></i><i></i><i></i><i></i><i></i></div><div class="sol"><i></i><i></i><i></i><i></i><i>{img("luna","","24vw",True,want=640)}</i></div></div><div class="rot den" aria-hidden="true">{rot}</div>
 <div class="sierra">{img('sierra','',SZ,True,want=2400)}{foco}<svg viewBox="0 0 1672 941" aria-hidden="true">{hit}</svg></div></div>
 <div class="entra4" aria-hidden="true"><span></span><b></b></div>
 <div class="pie4"><div class="yo"><h1 id="t-home">{T("Marketing digital, contenido y marca","Digital marketing, content &amp; brand","デジタルマーケティング、コンテンツ、ブランド")}</h1><p>{T("Arnau Ruiz Roca, en Barcelona. Elige una montaña.","Arnau Ruiz Roca, in Barcelona. Pick a mountain.","バルセロナのArnau Ruiz Rocaです。山を選んでください。")}</p></div><a class="btn pri" href="{href('trabajos')}">{T("Ver proyectos","See projects","プロジェクトを見る")}</a></div>
-<nav class="cap4" aria-label="{T("Cuatro montañas, cuatro capítulos","Four mountains, four chapters","4つの山、4つの章")}">{caps}</nav></section>
-<section class="wrap hola" aria-labelledby="t-hola"><figure>{img('arnau-retrato',T('Arnau Ruiz Roca de perfil, con gafas y chaqueta de cuero, en un taxi en Tokio','Arnau Ruiz Roca in profile, wearing glasses and a leather jacket, in a Tokyo taxi','東京のタクシーに乗る、眼鏡と革ジャケット姿のArnau Ruiz Rocaの横顔'),'(max-width:820px) 100vw, 34vw',want=1200)}</figure><div><h2 id="t-hola">{T("Soy Arnau. Decido qué contar, lo creo, lo publico y miro qué ha funcionado.","I’m Arnau. I decide what to say, make it, publish it and check what worked.","Arnauです。何を伝えるかを決め、つくり、公開し、成果を確かめます。")}</h2><p class="lead">{T("Trabajo en marketing digital en Barcelona. Hoy llevo cuatro marcas de perfumería y belleza; antes, una marca personal desde sus inicios y casi un año en Tokio.","I work in digital marketing in Barcelona. Today I run four fragrance and beauty brands; before that, a personal brand from its early days and most of a year in Tokyo.","バルセロナでデジタルマーケティングをしています。現在は香水・美容の4ブランドを担当。その前は、パーソナルブランドの立ち上げと、東京での約1年間。")}</p><ul class="kp">{kp}</ul></div></section>
-<section class="wrap sec rule" id="ruta" aria-labelledby="t-sel"><h2 id="t-sel">{T("Proyectos seleccionados","Selected projects","主なプロジェクト")}</h2>{cards()}</section>'''
+<nav class="cap4" id="ruta" aria-label="{T("Cuatro montañas, cuatro capítulos","Four mountains, four chapters","4つの山、4つの章")}">{caps}</nav></section>'''
     return dict(title=T('Arnau Ruiz Roca | Marketing digital, contenido y marca','Arnau Ruiz Roca | Digital Marketing Portfolio','Arnau Ruiz Roca | デジタルマーケティング ポートフォリオ'),
       desc=T('Portfolio de Arnau Ruiz Roca, profesional de marketing digital, contenido y marca en Barcelona, con experiencia en Tokio.','Portfolio of Arnau Ruiz Roca, a digital marketing, content and brand professional in Barcelona with experience in Tokyo.','バルセロナ在住、東京での経験を持つデジタルマーケティング担当者、Arnau Ruiz Rocaのポートフォリオ。'),body=body,
-      css=f'.site:has(.cima) .end{{--m:max(100vw,760px);border:0;padding-bottom:calc(var(--m)*.17);background:linear-gradient(transparent 70%,#0b0b0b),url({url("sierra-dia",2400)}) 50% calc(100% + var(--m)*.23)/var(--m) auto no-repeat #0b0b0b}}',h=2600)
+h=2600)
+def cifras():
+    KP=[('+333',T('seguidores en FISENCE en diez semanas','FISENCE followers in ten weeks','FISENCEのフォロワー増（10週間）'),'5th-essence','#resultados'),('+200',T('libros vendidos el primer mes','books sold in the first month','最初の1か月に売れた本'),'antoni-ruiz','#libro'),(T('15,5 mil','15.5K','1.55万'),T('visualizaciones en un solo reel','views on a single reel','1本のリールの再生数'),'antoni-ruiz','#reels'),('8',T('newsletters en cinco semanas','newsletters in five weeks','5週間のニュースレター'),'5th-essence','#email')]
+    kp=''.join(f'<li><a href="{href(p,h)}"><b>{a}</b><span>{b}</span></a></li>' for a,b,p,h in KP)
+    return f'<ul class="kp">{kp}</ul>'
 LOGOS={'tandem':[('logo-magic','Màgic BDN Running'),('logo-fcb','FC Barcelona'),('logo-trrf','The Ricky Rubio Foundation')],'sports':[('logo-intersport','INTERSPORT')]}
 def logos(k): return '<ul class="logos">'+''.join(f'<li>{img(n,a,"200px",want=400)}</li>' for n,a in LOGOS[k])+'</ul>'
 MAGIC=lambda: ext('https://www.instagram.com/magicbdnrunning/','@magicbdnrunning')

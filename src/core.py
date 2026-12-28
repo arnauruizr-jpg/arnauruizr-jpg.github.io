@@ -57,7 +57,7 @@ def cv_btns():
     return o
 def end_html(page):
     mail=f'<a class="btn pri" href="mailto:{CONTACT["email"]}">{CONTACT["email"]}</a>' if CONTACT['email'] else ''
-    work='' if page=='trabajos' else f'<a class="btn" href="{href("trabajos")}">{T("Ver proyectos","View projects","プロジェクトを見る")}</a>'
+    work='' if page in('trabajos','index') else f'<a class="btn" href="{href("trabajos")}">{T("Ver proyectos","View projects","プロジェクトを見る")}</a>'
     links=''.join(f'<a href="{href(p)}">{l}</a>' for p,l in NAV())
     note=T('','','<p>日本語版は翻訳です。</p>')
     return f'''<section class="end" id="contacto" aria-labelledby="t-contacto"><div class="wrap"><div><h2 id="t-contacto">{T("¿Hablamos?","Let’s talk","お話ししませんか")}</h2>

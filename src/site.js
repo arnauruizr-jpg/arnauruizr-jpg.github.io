@@ -10,9 +10,9 @@
      todo persigue su destino con calma, así que se puede cambiar de montaña a medio camino sin saltos. */
   function home() {
     var c = $('.cima'); if (!c) return;
-    var caps = $$('.cap4 a', c), sol = $('.sol', c), halo = $('.halo', c), astro = $('.astro', c), sierra = $('.sierra', c), rots = $$('.rot', c), den = $('.den', c), chip = $('.entra4', c), cielo = $$('.cielo i', c), foco = $$('.foco', c), disco = $$('.sol i', c);
+    var caps = $$('.cap4 a', c), sol = $('.sol', c), halo = $('.halo', c), astro = $('.astro', c), sierra = $('.sierra', c), rots = $$('.rot', c), den = $('.den', c), chip = $('.entra4', c), cielo = $$('.cielo i', c), foco = $$('.foco', c), disco = $$('.sol i', c), luces = $$('.halo i', c);
     /* x, y y tamaño del astro en cada momento; el 0 es el reposo */
-    var D = [[57.4, 28, 1], [9, 43, 1.1], [31.4, 36, 1.05], [57.4, 29, 2.35], [84, 27, .74]];
+    var D = [[57.4, 28, 1], [10, 46.5, 1.8], [31.4, 32.5, .8], [57.4, 29, 2.35], [84.5, 31, 1.3]];
     var w = [1, 0, 0, 0, 0], v = { x: D[0][0], y: D[0][1], k: 1, m: 0, z: 1, p: null, hx: 0, hy: 0 }, ratX = 0, tx = 0, ty = 0, on = 0, raf = 0, last = 0, touch = false, T = [], espera = 0, L = [], G = {};
     function mide() { /* medidas en reposo, para no preguntar al navegador en cada fotograma */
       var a = window.innerWidth; G.w = c.offsetWidth; G.sw = astro.offsetWidth; G.sh = astro.offsetHeight; G.st = astro.offsetTop; G.d = sol.offsetWidth; G.rt = den.offsetTop; G.rh = den.offsetHeight; G.mov = a <= 820;
@@ -24,7 +24,8 @@
       for (i = 0; i < 5; i++) { s += w[i]; if (i) cielo[i - 1].style.opacity = s ? (w[i] / s).toFixed(4) : 0; } /* mezcla exacta: nunca se cuela el fondo */
       cielo[4].style.opacity = (3 * w[3] * (1 - w[3])).toFixed(4); den.style.opacity = w[3].toFixed(4); /* entre el rojo y lo demás, un arrebol */
       for (i = 1; i < 5; i++) foco[i - 1].style.opacity = (w[0] * .78 + w[i] + (1 - w[0] - w[i]) * .2).toFixed(4);
-      o = w[0] + w[1] + w[2]; disco[1].style.opacity = (w[3] / (o + w[3] || 1)).toFixed(4); disco[2].style.opacity = w[4].toFixed(4);
+      for (i = 1, o = w[0]; i < 5; i++) { o += w[i]; disco[i].style.opacity = o ? (w[i] / o).toFixed(4) : 0; }
+      for (i = 0; i < 5; i++) luces[i].style.opacity = w[i].toFixed(4); /* cada astro se funde con el siguiente */
       var arco = Math.min(9, Math.abs(D[on][0] - v.x) * .22), X = v.x / 100 * G.sw, Y = (v.y - arco) / 100 * G.sh, mx = v.m * -9;
       sol.style.transform = 'translate3d(' + (X - .574 * G.sw).toFixed(2) + 'px,' + (Y - .28 * G.sh).toFixed(2) + 'px,0) scale(' + v.k.toFixed(4) + ')';
       halo.style.transform = 'translate3d(' + (X - .574 * G.sw).toFixed(2) + 'px,' + (Y - .28 * G.sh).toFixed(2) + 'px,0)';

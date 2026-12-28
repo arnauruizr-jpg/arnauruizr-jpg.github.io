@@ -20,7 +20,6 @@ out('sierra',grad((.92,.93,1.),(.8,.82,.95),.5,1.,.6),a,(1200,2400))
 for i in range(4): out(f'luz-{i+1}',G[i],a*M[i],(1200,2400))
 d=grad((.92,.93,1.),(.8,.82,.95),.5,1.,.6)
 for i in range(4): k=(M[i]*.85)[...,None]; d=d*(1-k)+G[i]*k
-out('sierra-dia',d,a,(640,1200,2400))
 if __name__=='__main__':
     bg=np.full((H,W,3),.05,np.float32); d=grad((.92,.93,1.),(.8,.82,.95),.5,1.,.6)
     r=bg*(1-a[...,None])+d*a[...,None]
