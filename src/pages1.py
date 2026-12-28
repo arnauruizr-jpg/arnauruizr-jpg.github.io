@@ -79,7 +79,7 @@ def quien():
     return dict(title=T('Sobre mí | Arnau Ruiz Roca, marketing digital','About | Arnau Ruiz Roca, digital marketing','プロフィール | Arnau Ruiz Roca'),desc=T('Experiencia, habilidades e idiomas de Arnau Ruiz Roca: marketing integral, Meta Ads, contenido y comunicación de marca.','Experience, skills and languages of Arnau Ruiz Roca: integrated marketing, Meta Ads, content and brand communication.','Arnau Ruiz Rocaの職歴、スキル、言語。統合マーケティング、Meta広告、コンテンツ、ブランドコミュニケーション。'),body=body,h=3500)
 # Tira de fotos: archivo, texto. Para añadir una, pasa el original por src/images.py y ponla aquí.
 MM=data('mapamundi.json')
-# Sitios del mapa de «Viajar»: clave, nombre, pie, imagen, encuadre, autor en Unsplash (None = foto de Arnau)
+# Sitios del mapa de «Viajar»: clave, nombre, texto alternativo, imagen, origen en Unsplash (None = foto de Arnau). El origen es solo de control: no sale en la web.
 SITIOS=[('japon',('Japón','Japan','日本'),('El monte Fuji entre nubes','Mount Fuji among the clouds','雲の中の富士山'),'viajes-fuji',None),
  ('tailandia',('Tailandia','Thailand','タイ'),('Gran Palacio, Bangkok','Grand Palace, Bangkok','バンコクの王宮'),'viajes-tailandia',None),
  ('kuwait',('Kuwait','Kuwait','クウェート'),('Las Kuwait Towers','The Kuwait Towers','クウェート・タワー'),'mapa-kuwait',('Masrur Rahman','RvBN5Maxg5c')),
@@ -99,24 +99,22 @@ SITIOS=[('japon',('Japón','Japan','日本'),('El monte Fuji entre nubes','Mount
  ('tunez',('Túnez','Tunisia','チュニジア'),('Sidi Bou Said','Sidi Bou Said','シディ・ブ・サイド'),'mapa-tunez',('Ayoub Chebbi','sOYnDSB7clQ')),
  ('marruecos',('Marruecos','Morocco','モロッコ'),('Medina de Marrakech','Marrakech medina','マラケシュの旧市街'),'mapa-marruecos',('Mounir Abdi','oC8VCuNYKtE'))]
 def mapamundi():
-    mia=T('Foto mía','My photo','撮影：Arnau')
     def mapa(k,extra=''):
         m=MM[k]; pins=''
         for n,(c,nom,*_) in enumerate(SITIOS):
             z,x,y=MM['pin'][c]
-            if z==k: pins+=f'<button type="button" class="mpin{" iz" if x>74 else ""}" data-s="{n}" style="left:{x}%;top:{y}%"'+(' aria-pressed="true"' if n==0 else ' aria-pressed="false"')+f'><span>{T(*nom)}</span></button>'
+            if z==k: pins+=f'<button type="button" class="mpin" data-s="{n}" style="left:{x}%;top:{y}%"'+f'><span>{T(*nom)}</span></button>'
         return f'<div class="mapam {k}" style="aspect-ratio:{m["W"]}/{m["H"]}"><svg viewBox="0 0 {m["W"]} {m["H"]}" aria-hidden="true"><path d="{m["all"]}" fill="#2b2a28"/><path d="{m["vis"]}" fill="#6d5a40"/></svg>{extra}{pins}</div>'
     mx,my,mw,mh=MM['marco']; marco=f'<i class="marco" style="left:{mx}%;top:{my}%;width:{mw}%;height:{mh}%" aria-hidden="true"></i>'
     fig=''
     for n,(c,nom,pie,im,au) in enumerate(SITIOS):
-        a=f'{T(*nom)}. {T(*pie)}'; cr=mia if not au else T('Foto','Photo','写真')+': '+ext('https://unsplash.com/photos/'+au[1],au[0]+', Unsplash','')
-        fig+=f'<figure class="sit{" on" if n==0 else ""}" data-n="{n}"><button type="button" data-full="{url(im,1200)}" data-txt="{esc(a)}">{img(im,a,"(max-width:820px) 100vw, 38vw")}</button><figcaption><strong class="d">{T(*nom)}</strong><span>{T(*pie)}</span><small>{cr}</small></figcaption></figure>'
-    lista=''.join(f'<li><button type="button" data-s="{n}"'+(' aria-pressed="true"' if n==0 else ' aria-pressed="false"')+f'>{T(*x[1])}</button></li>' for n,x in enumerate(SITIOS))
+        fig+=f'<figure class="sit" data-n="{n}">{img(im,f"{T(*nom)}. {T(*pie)}","260px")}<figcaption class="d">{T(*nom)}</figcaption></figure>'
     return f'''<section class="wrap sec viajo" aria-labelledby="t-v"><h2 id="t-v">{T("Viajar","Travelling","旅をすること")}</h2><p class="lead" style="margin-top:16px">{T("Me gusta mucho conocer sitios nuevos. Pasa por el mapa para ver dónde he estado.","I love getting to know new places. Move over the map to see where I have been.","新しい場所を知るのが大好きです。地図をたどって、訪れた場所をご覧ください。")}</p>
-<div class="mm"><div class="mapas">{mapa("mundo",marco)}{mapa("europa")}<ul class="mlis" aria-label="{T("Lugares","Places","場所")}">{lista}</ul></div><div class="sits">{fig}</div></div></section>'''
+<div class="mm"><div class="mapas">{mapa("mundo",marco)}{mapa("europa")}</div><div class="sits">{fig}</div></div></section>'''
 ARTE=[]  # fotografías propias de Arnau: al añadirlas aparece la sección «Hacer fotos»
 def lightbox(first=None):
-    return f'''<dialog class="lb" aria-label="{T("Foto ampliada","Enlarged photo","拡大写真")}"><div class="bar"><span data-cap></span><button type="button" class="ctl" data-x>{T("Cerrar","Close","閉じる")}</button></div><div class="zoom"><img src="{url(first or SITIOS[0][3],1200)}" alt=""></div><div class="bar"><button type="button" class="ctl" data-p>← {T("Anterior","Previous","前へ")}</button><button type="button" class="ctl" data-z data-on="{T("Alejar","Zoom out","縮小")}" data-off="{T("Acercar","Zoom in","拡大")}">{T("Acercar","Zoom in","拡大")}</button><button type="button" class="ctl" data-nx>{T("Siguiente","Next","次へ")} →</button></div></dialog>'''
+    if not first and not ARTE: return ''
+    return f'''<dialog class="lb" aria-label="{T("Foto ampliada","Enlarged photo","拡大写真")}"><div class="bar"><span data-cap></span><button type="button" class="ctl" data-x>{T("Cerrar","Close","閉じる")}</button></div><div class="zoom"><img src="{url(first or ARTE[0][0],1200)}" alt=""></div><div class="bar"><button type="button" class="ctl" data-p>← {T("Anterior","Previous","前へ")}</button><button type="button" class="ctl" data-z data-on="{T("Alejar","Zoom out","縮小")}" data-off="{T("Acercar","Zoom in","拡大")}">{T("Acercar","Zoom in","拡大")}</button><button type="button" class="ctl" data-nx>{T("Siguiente","Next","次へ")} →</button></div></dialog>'''
 def aficiones():
     def tira(L,i,h,x):
         if not L: return ''

@@ -155,7 +155,7 @@
       if (!box) return; box.classList.toggle('in', on); z.textContent = on ? z.dataset.on : z.dataset.off;
       if (on) { box.scrollLeft = (box.scrollWidth - box.clientWidth) * x; box.scrollTop = (box.scrollHeight - box.clientHeight) * y; }
     }
-    function set(k) { i = (k + items.length) % items.length; document.dispatchEvent(new CustomEvent('foto', { detail: items[i] })); zoom(false); img.src = items[i].dataset.full; img.alt = $('img', items[i]).alt; cap.textContent = (items[i].dataset.txt ? items[i].dataset.txt + ' · ' : '') + (i + 1) + ' / ' + items.length; }
+    function set(k) { i = (k + items.length) % items.length; zoom(false); img.src = items[i].dataset.full; img.alt = $('img', items[i]).alt; cap.textContent = (items[i].dataset.txt ? items[i].dataset.txt + ' · ' : '') + (i + 1) + ' / ' + items.length; }
     items.forEach(function (b, k) { b.addEventListener('click', function () { if (b.dataset.drag) return; set(k); d.showModal(); }); });
     if (box) {
       img.addEventListener('click', function (e) { var r = img.getBoundingClientRect(); zoom(!box.classList.contains('in'), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
@@ -170,18 +170,27 @@
   /* Tira de fotos: flechas y arrastre con el ratón; con el dedo desliza sola. */
   function mapamundi() {
     var m = $('.mm'); if (!m) return;
-    var f = $$('.sit', m), b = $$('[data-s]', m); m.classList.add('js');
-    function sel(n) {
-      f.forEach(function (x, k) { x.classList.toggle('on', k === n); });
-      b.forEach(function (x) { x.setAttribute('aria-pressed', +x.dataset.s === n); });
-      var l = $('.mlis', m), c = l && $('[data-s="' + n + '"]', l); if (c && l.scrollWidth > l.clientWidth) l.scrollTo({ left: c.offsetLeft - l.clientWidth / 2 + c.offsetWidth / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+    var f = $$('.sit', m), b = $$('.mpin', m), box = $('.sits', m); m.classList.add('js');
+    /* La foto sale junto al punto y se queda dentro del mapa. Medidas con offset: valen aunque la página esté escalada. */
+    function show(p) {
+      var n = p ? +p.dataset.s : -1;
+      f.forEach(function (x, k) { x.classList.toggle('on', k === n); }); b.forEach(function (x) { x.classList.toggle('on', x === p); });
+      if (!p) return;
+      var c = p.parentNode, x = c.offsetLeft + p.offsetLeft + 11, y = c.offsetTop + p.offsetTop + 11, w = box.offsetWidth, h = f[n].offsetHeight, l = x + 22;
+      if (l + w > m.offsetWidth) l = x - 22 - w;
+      box.style.left = Math.max(0, l) + 'px'; box.style.top = Math.max(0, Math.min(y - h / 2, m.offsetHeight - h)) + 'px';
     }
     b.forEach(function (x) {
-      x.addEventListener('click', function () { sel(+x.dataset.s); });
-      x.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') sel(+x.dataset.s); });
-      x.addEventListener('focus', function () { if (x.matches(':focus-visible')) sel(+x.dataset.s); });
+      x.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(x); });
+      x.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') show(); });
+      x.addEventListener('click', function (e) { /* con el dedo, el punto más cercano */
+        var t = x, best = 1e9; if (e.detail) b.forEach(function (q) { var r = q.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY); if (d < best) { best = d; t = q; } }); show(t);
+      });
+      x.addEventListener('focus', function () { if (x.matches(':focus-visible')) show(x); });
+      x.addEventListener('blur', function () { show(); });
+      x.addEventListener('keydown', function (e) { if (e.key === 'Escape') show(); });
     });
-    document.addEventListener('foto', function (e) { var g = e.detail.closest('.sit'); if (g) sel(+g.dataset.n); });
+    document.addEventListener('pointerdown', function (e) { if (!e.target.closest('.mpin')) show(); });
   }
   function strip() {
     $$('.tirabox').forEach(function (box) {
