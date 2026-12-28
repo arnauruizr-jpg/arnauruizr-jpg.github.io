@@ -18,7 +18,7 @@
     function light(k) { on = +k; c.dataset.on = k; caps.forEach(function (a) { a.classList.toggle('on', a.dataset.peak === String(k)); }); pinta(calm.matches ? 0 : 1300); }
     function stop() { T.forEach(clearTimeout); T = []; c.classList.remove('pase'); }
     function go(a, e) { /* la cámara se acerca a la montaña y entra en su página */
-      if (a.dataset.va || e.metaKey || e.ctrlKey || e.shiftKey || e.button || calm.matches) { delete a.dataset.va; return; }
+      if (a.dataset.va || e.metaKey || e.ctrlKey || e.shiftKey || e.button || calm.matches || /\.dc\.html$/.test(a.getAttribute('href'))) { delete a.dataset.va; return; }
       e.preventDefault(); stop(); light(a.dataset.peak); chip.classList.remove('ve'); c.classList.add('sube');
       var link = caps[a.dataset.peak - 1]; setTimeout(function () { link.dataset.va = 1; link.click(); setTimeout(function () { c.classList.remove('sube'); }, 900); }, 700);
     }
