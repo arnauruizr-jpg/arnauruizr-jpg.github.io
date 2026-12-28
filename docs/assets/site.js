@@ -6,22 +6,43 @@
 
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* Portada: el sol recorre las cuatro cumbres y después sigue al cursor, al teclado o al dedo. */
+  /* Portada: un día en cuatro cumbres. El sol va de montaña en montaña; cambian el cielo, la palabra y el color de las letras. */
   function home() {
-    var sc = $('.scene'); if (!sc) return;
-    var caps = $$('.caps a'), T = [];
-    function light(k) { sc.setAttribute('data-on', k); caps.forEach(function (c) { c.classList.toggle('on', c.dataset.peak === String(k)); }); }
-    function stop() { T.forEach(clearTimeout); T = []; }
-    $$('[data-peak]').forEach(function (e) {
-      function on() { stop(); light(e.dataset.peak); }
-      e.addEventListener('mouseenter', on); e.addEventListener('focus', on); e.addEventListener('touchstart', on, { passive: true });
+    var c = $('.cima'); if (!c) return;
+    var caps = $$('.cap4 a', c), sol = $('.sol', c), chip = $('.entra4', c), T = [], on = 0, raf = 0, touch = false;
+    function tinta() { /* cada letra toma el color del sol según lo cerca que pase */
+      var r = sol.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, R = Math.max(r.width * .5, c.offsetWidth * .055) + c.getBoundingClientRect().width * .13;
+      $$('.pal[data-k="' + on + '"] i', c).forEach(function (l) { var q = l.getBoundingClientRect(), dx = q.left + q.width / 2 - x, dy = Math.max(0, Math.abs(q.top + q.height / 2 - y) - q.height / 2); l.style.setProperty('--s', Math.max(0, 1 - Math.hypot(dx, dy * .55) / R).toFixed(3)); });
+    }
+    function pinta(ms) { cancelAnimationFrame(raf); var t0 = performance.now(); (function f(t) { tinta(); if (t - t0 < ms) raf = requestAnimationFrame(f); })(t0); }
+    function light(k) { on = +k; c.dataset.on = k; caps.forEach(function (a) { a.classList.toggle('on', a.dataset.peak === String(k)); }); pinta(calm.matches ? 0 : 1300); }
+    function stop() { T.forEach(clearTimeout); T = []; c.classList.remove('pase'); }
+    function go(a, e) { /* la cámara se acerca a la montaña y entra en su página */
+      if (a.dataset.va || e.metaKey || e.ctrlKey || e.shiftKey || e.button || calm.matches) { delete a.dataset.va; return; }
+      e.preventDefault(); stop(); light(a.dataset.peak); chip.classList.remove('ve'); c.classList.add('sube');
+      var link = caps[a.dataset.peak - 1]; setTimeout(function () { link.dataset.va = 1; link.click(); setTimeout(function () { c.classList.remove('sube'); }, 900); }, 700);
+    }
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { c.classList.remove('sube'); caps.forEach(function (a) { delete a.dataset.va; }); } });
+    c.addEventListener('touchstart', function () { touch = true; }, { passive: true });
+    $$('[data-peak]', c).forEach(function (a) {
+      var mont = !a.classList.contains('on') && a.closest('.sierra');
+      a.addEventListener('mouseenter', function () { if (touch) return; stop(); light(a.dataset.peak); });
+      a.addEventListener('focus', function () { if (!mont && a.matches(':focus-visible')) { stop(); light(a.dataset.peak); } });
+      a.addEventListener('mousedown', function (e) { if (mont) e.preventDefault(); });
+      a.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      a.addEventListener('click', function (e) { if (mont && touch && on !== +a.dataset.peak) { e.preventDefault(); stop(); light(a.dataset.peak); return; } go(a, e); });
+      if (mont) {
+        a.addEventListener('mousemove', function (e) { if (touch) return; var d = caps[a.dataset.peak - 1].dataset, b = c.getBoundingClientRect(), z = b.width / c.offsetWidth || 1; $('span', chip).textContent = d.hora; $('b', chip).textContent = d.nom + ' →'; var X = (e.clientX - b.left) / z + 18; if (X + chip.offsetWidth > c.offsetWidth - 10) X -= chip.offsetWidth + 36; chip.style.transform = 'translate(' + X + 'px,' + ((e.clientY - b.top) / z + 16) + 'px)'; chip.classList.add('ve'); });
+        a.addEventListener('mouseleave', function () { chip.classList.remove('ve'); });
+      }
     });
+    c.addEventListener('mouseleave', function () { if (!c.classList.contains('sube')) { stop(); light(0); } });
+    var x0 = null; c.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    c.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { stop(); light(dx < 0 ? on % 4 + 1 : (on + 2) % 4 + 1); } }, { passive: true });
+    window.addEventListener('resize', function () { tinta(); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(tinta); tinta();
     if (calm.matches) return;
-    light(1); [2, 3, 4, 3].forEach(function (k, i) { T.push(setTimeout(function () { light(k); }, 1100 * (i + 1))); });
-    var word = $('.word', sc), mt = $('.mt', sc);
-    if (window.matchMedia('(hover:hover)').matches) sc.addEventListener('mousemove', function (e) {
-      var x = e.clientX / window.innerWidth - .5; word.style.transform = 'translateX(' + x * -18 + 'px)'; mt.style.transform = 'translateX(' + x * 10 + 'px) scale(1.012)';
-    });
+    c.classList.add('pase'); [1, 2, 3, 4, 0].forEach(function (k, i) { T.push(setTimeout(function () { light(k); if (!k) stop(); }, 700 + 1900 * i)); });
+    if (window.matchMedia('(hover:hover)').matches) c.addEventListener('mousemove', function (e) { c.style.setProperty('--mx', ((e.clientX / window.innerWidth - .5) * 14).toFixed(1)); });
   }
 
   function posts() {
