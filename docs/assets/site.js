@@ -57,28 +57,20 @@
   }
 
   function japan() {
-    var line = $('.line'); if (!line) return;
-    var stops = $$('.stop', line), tabs = $$('.sts a', line), prev = $('[data-prev]', line), next = $('[data-next]', line), all = $('.seeall', line), cur = 0;
-    function show(i, push) {
-      cur = i;
-      stops.forEach(function (s, k) { s.classList.toggle('on', k === i); });
-      tabs.forEach(function (t, k) { if (k === i) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); });
-      $('.sts', line).style.setProperty('--p', i / (stops.length - 1));
-      var t = tabs[i]; $('[data-kj]', line).textContent = t.dataset.kj; $('[data-nm]', line).textContent = t.dataset.nm;
-      prev.disabled = i === 0; next.disabled = i === stops.length - 1;
-      try { sessionStorage.setItem('arnau-jp', stops[i].id); } catch (e) {}
-      if (push) { try { history.replaceState(null, '', '#' + stops[i].id); } catch (e) {} }
+    var line = $('.linea'); if (!line) return;
+    var par = $$('.par', line), tabs = $$('.via a', line), via = $('.via', line), lab = $('[data-lab]', line), act = $('[data-act]', line), tick = false;
+    function upd() {
+      tick = false;
+      var y = window.innerHeight * .45, i = 0, f = 0, r = par.map(function (s) { return s.getBoundingClientRect(); });
+      par.forEach(function (s, k) { if (r[k].top <= y) i = k; });
+      if (i < par.length - 1) { var a = r[i].top + r[i].height * .8, b = r[i + 1].top; f = Math.max(0, Math.min(1, (y - a) / (b - a))); }
+      via.style.setProperty('--p', (i + f) / (par.length - 1));
+      var go = f > .15, k = go ? i + 1 : i;
+      tabs.forEach(function (t, x) { if (x === k) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); t.classList.toggle('ya', x <= i); });
+      lab.textContent = go ? lab.dataset.sig : lab.dataset.en; act.textContent = tabs[k].dataset.nm;
     }
-    function idx(id) { for (var k = 0; k < stops.length; k++) if (stops[k].id === id) return k; return -1; }
-    tabs.forEach(function (t, k) { t.addEventListener('click', function (e) { if (line.classList.contains('all')) { show(k); return; } e.preventDefault(); show(k, true); }); });
-    prev.addEventListener('click', function () { if (cur) show(cur - 1, true); });
-    next.addEventListener('click', function () { if (cur < stops.length - 1) show(cur + 1, true); });
-    all.addEventListener('click', function () {
-      var on = line.classList.toggle('all'); all.setAttribute('aria-expanded', on); all.textContent = on ? all.dataset.less : all.dataset.more;
-    });
-    window.addEventListener('hashchange', function () { var i = idx(location.hash.slice(1)); if (i >= 0) show(i); });
-    var start = idx(location.hash.slice(1));
-    show(start >= 0 ? start : 0);
+    function ask() { if (!tick) { tick = true; requestAnimationFrame(upd); } }
+    window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); upd();
   }
 
   function fold(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
@@ -177,8 +169,8 @@
 
   /* Tira de fotos: flechas y arrastre con el ratón; con el dedo desliza sola. */
   function strip() {
-    var s = $('.tira'); if (!s) return;
-    var l = $('[data-l]'), r = $('[data-r]'), x0 = 0, s0 = 0, down = false;
+    $$('.tirabox').forEach(function (box) {
+    var s = $('.tira', box), l = $('[data-l]', box), r = $('[data-r]', box), x0 = 0, s0 = 0, down = false;
     function go(k) { s.scrollBy({ left: k * s.clientWidth * .7, behavior: calm.matches ? 'auto' : 'smooth' }); }
     function ends() { l.disabled = s.scrollLeft < 4; r.disabled = s.scrollLeft > s.scrollWidth - s.clientWidth - 4; }
     l.addEventListener('click', function () { go(-1); }); r.addEventListener('click', function () { go(1); }); s.addEventListener('scroll', ends, { passive: true }); ends();
@@ -186,6 +178,7 @@
     s.addEventListener('mousedown', function (e) { down = true; x0 = e.clientX; s0 = s.scrollLeft; $$('button', s).forEach(function (b) { delete b.dataset.drag; }); });
     window.addEventListener('mousemove', function (e) { if (!down) return; var dx = e.clientX - x0; if (Math.abs(dx) > 6) { s.classList.add('mv'); $$('button', s).forEach(function (b) { b.dataset.drag = 1; }); } s.scrollLeft = s0 - dx; });
     window.addEventListener('mouseup', function () { if (!down) return; down = false; s.classList.remove('mv'); setTimeout(function () { $$('button', s).forEach(function (b) { delete b.dataset.drag; }); }, 0); });
+    });
   }
 
   function init() {
