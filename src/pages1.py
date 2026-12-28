@@ -130,27 +130,25 @@ ARTE=[('foto-kamakura', ('El Gran Buda de Kamakura', 'The Great Buddha of Kamaku
  ('foto-shinchan', ('Tienda de Shin-chan', 'Shin-chan shop', 'クレヨンしんちゃんの店'))]
 def lightbox(first=None):
     if not first and not ARTE: return ''
-    return f'''<dialog class="lb" aria-label="{T("Foto ampliada","Enlarged photo","拡大写真")}"><div class="bar"><span data-cap></span><button type="button" class="ctl" data-x>{T("Cerrar","Close","閉じる")}</button></div><div class="zoom"><img src="{url(first or ARTE[0][0],1200)}" alt=""></div><div class="bar"><button type="button" class="ctl" data-p>← {T("Anterior","Previous","前へ")}</button><button type="button" class="ctl" data-z data-on="{T("Alejar","Zoom out","縮小")}" data-off="{T("Acercar","Zoom in","拡大")}">{T("Acercar","Zoom in","拡大")}</button><button type="button" class="ctl" data-nx>{T("Siguiente","Next","次へ")} →</button></div></dialog>'''
+    return f'''<dialog class="lb" aria-label="{T("Foto ampliada","Enlarged photo","拡大写真")}"><div class="bar"><span data-cap></span><button type="button" class="ctl" data-x>{T("Cerrar","Close","閉じる")}</button></div><div class="zoom"><div class="hoja"><img src="{url(first or ARTE[0][0],1200)}" alt="">{FIRMA if not first else ""}</div></div><div class="bar"><button type="button" class="ctl" data-p>← {T("Anterior","Previous","前へ")}</button><button type="button" class="ctl" data-z data-on="{T("Alejar","Zoom out","縮小")}" data-off="{T("Acercar","Zoom in","拡大")}">{T("Acercar","Zoom in","拡大")}</button><button type="button" class="ctl" data-nx>{T("Siguiente","Next","次へ")} →</button></div></dialog>'''
 G={'foto-kamakura':'g','foto-atardecer':'g','foto-fuji':'g','foto-ueno':'w','foto-coche':'w'}  # tamaños en la galería: g grande, w apaisada
 PORTADA=['foto-gokokuji','foto-kamakura','foto-cerezo','foto-arashiyama','foto-atardecer','foto-ciervo','foto-todaiji','foto-fuji','foto-sin-cara']  # mosaico de la página: la primera va en grande
+FIRMA='<small class="firma" aria-hidden="true">Arnau Ruiz Roca</small>'
 def galeria():
     if not ARTE: return ''
     N=len(ARTE); pie=dict(ARTE); mos=''; li=''
     for k,n in enumerate(PORTADA):
         mas=f'<b>+{N-len(PORTADA)}</b>' if k==len(PORTADA)-1 else ''
-        mos+=f'<span>{img(n,"","(max-width:820px) 50vw, 32vw" if k==0 else "(max-width:820px) 25vw, 16vw",want=640 if not S.canvas else 1200)}{mas}</span>'
+        mos+=f'<span>{img(n,"","(max-width:820px) 50vw, 32vw" if k==0 else "(max-width:820px) 25vw, 16vw",want=640 if not S.canvas else 1200)}{mas or FIRMA}</span>'
     for n,c in ARTE:
-        t=T(*c); k=G.get(n,''); li+=f'<li{f' class="{k}"' if k else ''}><button type="button" data-full="{url(n,1600)}" data-txt="{esc(t)}">{img(n,t,"(max-width:820px) 100vw, 50vw" if k else "(max-width:820px) 50vw, 25vw",want=1200)}<span>{t}</span></button></li>'
+        t=T(*c); k=G.get(n,''); li+=f'<li{f' class="{k}"' if k else ''}><button type="button" data-full="{url(n,1600)}" data-txt="{esc(t)}">{img(n,t,"(max-width:820px) 100vw, 50vw" if k else "(max-width:820px) 50vw, 25vw",want=1200)}<span>{t}</span>{FIRMA}</button></li>'
     return f'''<button type="button" class="mosa js-only" data-gal aria-label="{T(f"Abrir la galería, {N} fotos",f"Open the gallery, {N} photos",f"ギャラリーを開く、{N}枚")}">{mos}</button>
 <dialog class="gal" aria-labelledby="t-g"><div class="gb"><h2 id="t-g">{T("Fotos","Photos","写真")}</h2><span>{N}</span><button type="button" class="ctl" data-gx>{T("Cerrar","Close","閉じる")}</button></div><ul class="gr">{li}</ul></dialog>'''
 # Libros de Arnau: (título, autor, imagen de la portada o None). Al añadirlos aparece la app «Leer».
 LIBROS=[]
-ICO={'deporte':'<path d="M7 15v10M12 11v18M12 20h16M28 11v18M33 15v10M4 18v4M36 18v4"/>',
- 'montana':'<path d="M3 31 15 11l7 11 4-6 11 15zM11 18l4 3 4-3"/>',
- 'viajar':'<path d="M18 16V8.500c0-4 4-4 4 0V16l14 8.500v3.500l-14-4.500V31l4 3v2.500l-6-1.500-6 1.500V34l4-3v-7.500L4 28v-3.500z"/>',
- 'fotos':'<path d="M4 13h8l3-4h10l3 4h8v19H4z"/><circle cx="20" cy="22" r="6.500"/>',
- 'leer':'<path d="M20 12c-4-3-9-3.500-15-3v21c6-.5 11 0 15 3 4-3 9-3.500 15-3V9c-6-.5-11 0-15 3zM20 12v21"/>'}
-def ico(k): return f'<i class="ico" aria-hidden="true"><svg viewBox="0 0 40 40">{ICO[k]}</svg></i>'
+FONDO={'deporte':'#c8401f','montana':'#24508a','viajar':'#2f86cf','fotos':'#e6d3b3','leer':'#17453b'}  # color de la pantalla al abrirse
+# Iconos en 3D propios (src/iconos): docs/img/v2/app-*.webp
+def ico(k): return f'<i class="ico"><img src="{url("app-"+k,512)}" alt="" width="512" height="512"></i>'
 def libros():
     return '<ul class="libs">'+''.join(f'<li>{img(im,f"{t}, {au}","160px",want=640) if im else ""}<strong>{t}</strong><span>{au}</span></li>' for t,au,im in LIBROS)+'</ul>'
 def aficiones():
@@ -163,7 +161,7 @@ def aficiones():
      ('viajar',T('Viajar','Travel','旅'),T("Me gusta mucho conocer sitios nuevos. Pasa por el mapa para ver dónde he estado.","I love getting to know new places. Move over the map to see where I have been.","新しい場所を知るのが大好きです。地図をたどって、訪れた場所をご覧ください。"),mapamundi()+japon_),
      ('fotos',T('Fotos','Photos','写真'),T("Me gusta la fotografía porque me sirve para recordar los sitios a los que viajo. Abre la galería para verlas todas.","I like photography because it helps me remember the places I travel to. Open the gallery to see them all.","写真が好きなのは、旅した場所を思い出させてくれるからです。ギャラリーを開くと、すべての写真を見られます。"),galeria())]
     if LIBROS: A.append(('leer',T('Leer','Reading','読書'),T("Me encanta leer. Estos son algunos de mis libros.","I love reading. These are some of my books.","読書が大好きです。私の本棚から何冊かご紹介します。"),libros()))
-    dock=''.join(f'<li><a href="#{k}" data-app="{k}">{ico(k)}<span>{n}</span></a></li>' for k,n,*_ in A)
+    dock=''.join(f'<li><a href="#{k}" data-app="{k}" style="--c:{FONDO[k]}">{ico(k)}<span>{n}</span></a></li>' for k,n,*_ in A)
     pan=''
     for i,(k,n,x,h) in enumerate(A):
         k2,n2=A[(i+1)%len(A)][:2]
