@@ -203,9 +203,15 @@
   /* Aficiones: cada una se abre como una app. Sin JavaScript salen todas seguidas. */
   function apps() {
     var nav = $('.apps'), ps = $$('.ap'); if (!nav || !ps.length) return;
+    var sk = $('.ski video'), sb = $('.vps'), quiet = calm.matches;
+    function ski(on) { if (!sk) return; if (on) { var q = sk.play(); if (q) q.catch(function () {}); } else sk.pause(); }
+    if (sk && sb) {
+      sb.addEventListener('click', function () { quiet = !sk.paused; ski(sk.paused); });
+      ['play', 'pause'].forEach(function (t) { sk.addEventListener(t, function () { var on = t === 'play'; sb.classList.toggle('on', on); sb.setAttribute('aria-label', on ? sb.dataset.on : sb.dataset.off); }); });
+    }
     function open(k, user) {
       var p = ps.filter(function (x) { return x.id === k; })[0]; if (!p) return false;
-      var ic = $('[data-app="' + k + '"]', nav);
+      var ic = $('[data-app="' + k + '"]', nav); setTimeout(function () { ski(k === 'montana' && !quiet); }, 0);
       ps.forEach(function (x) { x.hidden = x !== p; x.classList.remove('abre'); });
       $$('a', nav).forEach(function (a) { if (a === ic) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
       if (user) {
