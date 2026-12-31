@@ -12,7 +12,7 @@ def cards():
     ev=f'<span class="ph">{img("antoni-macaya",T("Antoni Ruiz en el escenario del Palau Macaya, con su libro sobre la mesa","Antoni Ruiz on stage at Palau Macaya, with his book on the table","バルセロナのEscola del Treballで聴衆を前に対談するアントニ・ルイスとアルベルト・ボスク"),"(max-width:820px) 100vw, 50vw")}</span>'
     return f'''<div class="pick">{card('5th-essence',trio(),T('Cuatro marcas, una estrategia adaptada a cada una','Four brands, a strategy shaped for each','4つのブランド、それぞれに合わせた戦略'),
  T('5th Essence Square · Community Manager · Desde octubre de 2026','5th Essence Square · Community Manager · Since October 2026','5th Essence Square · コミュニティマネージャー · 2026年10月〜'),
- T('FISENCE pasa de 672 a 1.005 seguidores en Instagram en diez semanas.','FISENCE went from 672 to 1,005 Instagram followers in ten weeks.','FISENCEのInstagramフォロワーが10週間で672人から1,005人に。'),go)}
+ T('FISENCE pasa de 672 a 1.179 seguidores en Instagram en diez semanas.','FISENCE went from 672 to 1,179 Instagram followers in ten weeks.','FISENCEのInstagramフォロワーが10週間で672人から1,179人に。'),go)}
 {card('antoni-ruiz',ev,T('De un proyecto de divulgación a una red nacional','From an outreach project to a national network','啓発プロジェクトから全国ネットワークへ'),
  T('Learn2PF · Marketing integral · 2022 – 2026','Learn2PF · Integrated marketing · 2022 – 2026','Learn2PF · 統合マーケティング · 2022〜2026年'),
  T(f'Marketing para Antoni Ruiz, divulgador de FP: más de 200 libros vendidos el primer mes y un mapa con {nev()} actividades.',f'Marketing for vocational-education advocate Antoni Ruiz: more than 200 books sold in the first month and a map of {nev()} activities.',f'職業教育の啓発活動を行うアントニ・ルイスのマーケティング。最初の1か月で200冊以上の本を販売、{nev()}件の活動マップ。'),go)}
@@ -57,7 +57,7 @@ def index():
       desc=T('Portfolio de Arnau Ruiz Roca, profesional de marketing digital, contenido y marca en Barcelona, con experiencia en Tokio.','Portfolio of Arnau Ruiz Roca, a digital marketing, content and brand professional in Barcelona with experience in Tokyo.','バルセロナ在住、東京での経験を持つデジタルマーケティング担当者、Arnau Ruiz Rocaのポートフォリオ。'),body=body,
 h=2600)
 def cifras():
-    KP=[('+333',T('seguidores en FISENCE en diez semanas','FISENCE followers in ten weeks','FISENCEのフォロワー増（10週間）'),'5th-essence','#resultados'),('+200',T('libros vendidos el primer mes','books sold in the first month','最初の1か月に売れた本'),'antoni-ruiz','#libro'),(T('15,5 mil','15.5K','1.55万'),T('visualizaciones en un solo reel','views on a single reel','1本のリールの再生数'),'antoni-ruiz','#reels'),('8',T('newsletters en cinco semanas','newsletters in five weeks','5週間のニュースレター'),'5th-essence','#email')]
+    KP=[('+507',T('seguidores en FISENCE en diez semanas','FISENCE followers in ten weeks','FISENCEのフォロワー増（10週間）'),'5th-essence','#resultados'),('+200',T('libros vendidos el primer mes','books sold in the first month','最初の1か月に売れた本'),'antoni-ruiz','#libro'),(T('18,9 mil','18.9K','1.89万'),T('visualizaciones de un reel en dos días','views on one reel in two days','リール1本の2日間の再生数'),'5th-essence','#reel'),('8',T('newsletters en cinco semanas','newsletters in five weeks','5週間のニュースレター'),'5th-essence','#email')]
     kp=''.join(f'<li><a href="{href(p,h)}"><b>{a}</b><span>{b}</span></a></li>' for a,b,p,h in KP)
     return f'<ul class="kp">{kp}</ul>'
 LOGOS={'tandem':[('logo-magic','Màgic BDN Running'),('logo-fcb','FC Barcelona'),('logo-trrf','The Ricky Rubio Foundation')],'sports':[('logo-intersport','INTERSPORT')]}

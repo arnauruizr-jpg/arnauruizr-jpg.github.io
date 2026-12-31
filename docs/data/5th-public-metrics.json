@@ -1,19 +1,21 @@
 {
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-31",
   "role_started": "2026-10-16",
   "platform": "Instagram",
   "metric": "followers",
   "accounts": [
-    {"name": "FISENCE", "handle": "fisence_shop", "value": 1005, "observed_on": "2026-12-28", "source_url": "https://www.instagram.com/fisence_shop/", "original_post": "https://www.instagram.com/fisence_shop/p/DhQpbS4jVgB/"},
-    {"name": "5th Essence", "handle": "5thessence", "value": 12008, "observed_on": "2026-12-28", "source_url": "https://www.instagram.com/5thessence/", "original_post": "https://www.instagram.com/5thessence/p/Df5UFS-idJt/"},
-    {"name": "Montale Barcelona", "handle": "montalebarcelona_official", "value": 2024, "observed_on": "2026-12-28", "source_url": "https://www.instagram.com/montalebarcelona_official/", "original_post": "https://www.instagram.com/montalebarcelona_official/p/Df5NOWVlyoK/"},
-    {"name": "Mancera Barcelona", "handle": "mancerabarcelona_official", "value": 1113, "observed_on": "2026-12-28", "source_url": "https://www.instagram.com/mancerabarcelona_official/", "original_post": "https://www.instagram.com/mancerabarcelona_official/reel/Df5NPGXBEQr/"}
+    {"name": "FISENCE", "handle": "fisence_shop", "value": 1179, "observed_on": "2026-12-31", "source_url": "https://www.instagram.com/fisence_shop/", "original_post": "https://www.instagram.com/fisence_shop/p/DhQpbS4jVgB/"},
+    {"name": "5th Essence", "handle": "5thessence", "value": 12006, "observed_on": "2026-12-31", "source_url": "https://www.instagram.com/5thessence/", "original_post": "https://www.instagram.com/5thessence/p/Df5UFS-idJt/"},
+    {"name": "Montale Barcelona", "handle": "montalebarcelona_official", "value": 2032, "observed_on": "2026-12-31", "source_url": "https://www.instagram.com/montalebarcelona_official/", "original_post": "https://www.instagram.com/montalebarcelona_official/p/Df5NOWVlyoK/"},
+    {"name": "Mancera Barcelona", "handle": "mancerabarcelona_official", "value": 1114, "observed_on": "2026-12-31", "source_url": "https://www.instagram.com/mancerabarcelona_official/", "original_post": "https://www.instagram.com/mancerabarcelona_official/reel/Df5NPGXBEQr/"}
   ],
   "fisence_history": [
     {"date": "2026-10-19", "value": 672, "source": "Saved public-account audit"},
     {"date": "2026-11-20", "value": 781, "source": "Public profile"},
-    {"date": "2026-12-28", "value": 1005, "source": "Public profile"}
+    {"date": "2026-12-28", "value": 1005, "source": "Public profile"},
+    {"date": "2026-12-31", "value": 1179, "source": "Public profile"}
   ],
+  "top_reel": {"account": "fisence_shop", "url": "https://www.instagram.com/fisence_shop/reel/DhirBX5h5Gd/", "published": "2026-12-29", "views": "18.9K", "likes": 385, "observed_on": "2026-12-31"},
   "previous_snapshot": {"date": "2026-11-20", "fisence_shop": 781, "5thessence": 12014, "montalebarcelona_official": 1980, "mancerabarcelona_official": 1077},
   "credits": "Original photography and video: brands and original authors. Arnau: selection, adaptation, editing, copy, publishing and community management."
 }
